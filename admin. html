@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FloresGo Admin</title>
+<style>body{font-family:sans-serif;background:#f1f1f1;padding:12px} .box{background:#fff;padding:14px;border-radius:12px;margin-bottom:12px} input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box} button{width:100%;padding:12px;background:#16a34a;color:#fff;border:0;border-radius:8px;font-weight:bold} .item{border:1px solid #ddd;padding:10px;border-radius:8px;margin:8px 0}</style></head>
+<body>
+<div class="box" style="background:#16a34a;color:#fff"><h2>🌴 FloresGo Admin</h2><span id="st">Menghubungkan...</span></div>
+<div class="box"><h3>➕ Tambah Driver</h3>
+<input id="nama" placeholder="Nama Driver"><input id="hp" placeholder="No HP / WA"><input id="plat" placeholder="Plat Motor"><input id="lokasi" placeholder="Lokasi - Contoh: Ruteng">
+<button onclick="tambah()">SIMPAN</button></div>
+<div class="box"><h3>📋 Daftar Driver</h3><div id="list">Memuat...</div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const db=getFirestore(initializeApp({apiKey:"AIzaSyBnIVkw8n61g5mKVCmTeiO6oebMieF4A0",authDomain:"floresgo-5f4bf.firebaseapp.com",projectId:"floresgo-5f4bf",storageBucket:"floresgo-5f4bf.firebasestorage.app",messagingSenderId:"699260959808",appId:"1:699260959808:web:4f32e319a69ee0671f33a5"}));
+window.tambah=async()=>{let n=nama.value.trim();if(!n)return alert("Isi nama dulu");await addDoc(collection(db,"Drivers"),{nama:n,hp:hp.value,plat:plat.value,lokasi:lokasi.value,statusDriver:"Aktif"});alert("Tersimpan!");nama.value=hp.value=plat.value=lokasi.value="";load()};
+window.hapus=async(id)=>{if(confirm("Hapus?")){await deleteDoc(doc(db,"Drivers",id));load()}};
+async function load(){let s=await getDocs(collection(db,"Drivers"));st.innerText="● Terhubung - "+s.size+" Driver";let h="";s.forEach(d=>{let v=d.data();h+=`<div class="item"><b>${v.nama}</b><br>${v.hp||""} | ${v.plat||""} | ${v.lokasi||""}<br><button style="background:red;margin-top:6px" onclick="hapus('${d.id}')">Hapus</button></div>`});list.innerHTML=h||"Belum ada driver"}
+load();
+</script></body></html>
