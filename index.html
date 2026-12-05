@@ -7,18 +7,36 @@
 <style>
 body{font-family:sans-serif;background:#f4f4f4;margin:0;padding:15px}
 h1{text-align:center;color:#007bff}
+p{text-align:center}
 .card{background:white;padding:15px;margin-bottom:15px;border-radius:10px}
-input{width:95%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+input,select{width:95%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
 button{background:#25D366;color:white;border:none;padding:12px;width:100%;border-radius:8px;font-weight:bold;font-size:15px}
 .driverBox{background:#f9f9f9;padding:10px;border-radius:8px;margin-bottom:8px}
+.layanan{display:flex;gap:8px;flex-wrap:wrap}
+.layanan span{background:#e3f2fd;padding:8px 12px;border-radius:20px;font-weight:bold;color:#007bff;font-size:13px}
 </style>
 </head>
 <body>
 
 <h1>FloresGo</h1>
+<p>Transportasi Flores</p>
+
+<div class="layanan" style="justify-content:center;margin-bottom:15px">
+<span>Ojek</span>
+<span>Rental Mobil</span>
+<span>Travel</span>
+<span>Antar Jemput</span>
+</div>
 
 <div class="card">
 <h2>Pesan</h2>
+<label>Pilih Layanan</label>
+<select id="layanan">
+<option>Ojek</option>
+<option>Rental Mobil</option>
+<option>Travel</option>
+<option>Antar Jemput</option>
+</select>
 <input id="dari" placeholder="Dari">
 <input id="ke" placeholder="Ke">
 <input id="nama" placeholder="Nama">
@@ -29,12 +47,38 @@ button{background:#25D366;color:white;border:none;padding:12px;width:100%;border
 </div>
 
 <div class="card">
+<h2>Ojek</h2>
+<p>Ojek dalam kota & antar kota. Silahkan pesan di atas.</p>
+<div id="listOjek"></div>
+</div>
+
+<div class="card">
+<h2>Rental Mobil</h2>
+<p>Sewa mobil lepas kunci / + sopir. Silahkan pesan di atas.</p>
+<div id="listRental"></div>
+</div>
+
+<div class="card">
+<h2>Travel</h2>
+<p>Travel antar kota. Silahkan pesan di atas.</p>
+<div id="listTravel"></div>
+</div>
+
+<div class="card">
 <h2>Driver</h2>
-<div id="listDriver"></div>
+<div id="listDriver">
+</div>
 </div>
 
 <div class="card">
 <h2>Daftar Sopir</h2>
+<label>Pilih Jenis Sopir</label>
+<select id="jenisSopir">
+<option>Ojek</option>
+<option>Rental Mobil</option>
+<option>Travel</option>
+<option>Antar Jemput</option>
+</select>
 <input id="namaSopir" placeholder="Nama">
 <input id="mobilSopir" placeholder="Kendaraan">
 <input id="ruteSopir" placeholder="Rute">
@@ -43,76 +87,26 @@ button{background:#25D366;color:white;border:none;padding:12px;width:100%;border
 <p id="okSopir" style="display:none;color:green;font-weight:bold">Sukses</p>
 </div>
 
-<div class="card">
-<h2>Ojek</h2>
-<div id="listOjek"></div>
-</div>
-
-<div class="card">
-<h2>Daftar Ojek</h2>
-<input id="namaOjek" placeholder="Nama">
-<input id="motorOjek" placeholder="Motor">
-<input id="ruteOjek" placeholder="Rute">
-<input id="waOjek" placeholder="WA">
-<button onclick="daftarOjek()">DAFTAR</button>
-<p id="okOjek" style="display:none;color:green;font-weight:bold">Sukses</p>
-</div>
-
-<div class="card">
-<h2>Rental</h2>
-<div id="listRental"></div>
-</div>
-
-<div class="card">
-<h2>Daftar Rental</h2>
-<input id="namaRental" placeholder="Nama">
-<input id="mobilRental" placeholder="Kendaraan">
-<input id="ruteRental" placeholder="Rute">
-<input id="waRental" placeholder="WA">
-<button onclick="daftarRental()">DAFTAR</button>
-<p id="okRental" style="display:none;color:green;font-weight:bold">Sukses</p>
-</div>
-
 <script>
 function deal(){
 var dari=document.getElementById('dari').value;
 var ke=document.getElementById('ke').value;
 var nama=document.getElementById('nama').value;
+var lay=document.getElementById('layanan').value;
 document.getElementById('hasilPesan').style.display='block';
-document.getElementById('teksPesan').innerHTML=nama+' : '+dari+' - '+ke;
+document.getElementById('teksPesan').innerHTML=lay+' - '+nama+' : '+dari+' - '+ke;
 }
 function daftarSopir(){
 var n=document.getElementById('namaSopir').value;
 var m=document.getElementById('mobilSopir').value;
 var r=document.getElementById('ruteSopir').value;
 var w=document.getElementById('waSopir').value;
+var j=document.getElementById('jenisSopir').value;
 var div=document.createElement('div');
 div.className='driverBox';
-div.innerHTML='<b>'+n+' - '+m+'</b><br>'+r+'<br>WA: '+w;
+div.innerHTML='<b>'+j+' - '+n+' - '+m+'</b><br>'+r+'<br>WA: '+w;
 document.getElementById('listDriver').appendChild(div);
 document.getElementById('okSopir').style.display='block';
-}
-function daftarOjek(){
-var n=document.getElementById('namaOjek').value;
-var m=document.getElementById('motorOjek').value;
-var r=document.getElementById('ruteOjek').value;
-var w=document.getElementById('waOjek').value;
-var div=document.createElement('div');
-div.className='driverBox';
-div.innerHTML='<b>'+n+' - '+m+'</b><br>'+r+'<br>WA: '+w;
-document.getElementById('listOjek').appendChild(div);
-document.getElementById('okOjek').style.display='block';
-}
-function daftarRental(){
-var n=document.getElementById('namaRental').value;
-var m=document.getElementById('mobilRental').value;
-var r=document.getElementById('ruteRental').value;
-var w=document.getElementById('waRental').value;
-var div=document.createElement('div');
-div.className='driverBox';
-div.innerHTML='<b>'+n+' - '+m+'</b><br>'+r+'<br>WA: '+w;
-document.getElementById('listRental').appendChild(div);
-document.getElementById('okRental').style.display='block';
 }
 </script>
 
