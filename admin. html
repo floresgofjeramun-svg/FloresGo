@@ -3,7 +3,7 @@
 <body>
 <div class="box" style="background:#16a34a;color:#fff"><h2>🌴 FloresGo Admin</h2><span id="st">Menghubungkan...</span></div>
 <div class="box"><h3>➕ Tambah Driver</h3>
-<input id="nama" placeholder="Nama Driver"><input id="hp" placeholder="No HP / WA"><input id="plat" placeholder="Plat Motor"><input id="lokasi" placeholder="Lokasi - Contoh: Ruteng">
+<input id="nama" placeholder="Nama Driver"><input id="hp" placeholder="No HP / WA"><input id="plat" placeholder="Plat Motor"><input id="lokasi" placeholder="Lokasi - 
 <button onclick="tambah()">SIMPAN</button></div>
 <div class="box"><h3>📋 Daftar Driver</h3><div id="list">Memuat...</div></div>
 <script type="module">
