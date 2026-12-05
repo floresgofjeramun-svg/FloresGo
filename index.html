@@ -3,26 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FloresGo - Wisata Flores</title>
+<title>FloresGo</title>
 <style>
-body{font-family:sans-serif;margin:0;background:#f6f6f6;text-align:center}
-header{background:#0ea5e9;color:#fff;padding:50px 20px}
-h1{margin:0;font-size:38px}
-p{color:#444;font-size:18px}
-a{display:inline-block;margin-top:20px;background:#f97316;color:#fff;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:bold}
-.card{background:#fff;margin:20px;padding:20px;border-radius:12px;text-align:left}
+body{font-family:sans-serif;background:#f4f4f4;margin:0;padding:15px}
+h1{text-align:center;color:#007bff}
+.card{background:white;padding:15px;margin-bottom:15px;border-radius:10px}
+input{width:95%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+button{background:#25D366;color:white;border:none;padding:12px;width:100%;border-radius:8px;font-weight:bold;font-size:15px}
+.driverBox{background:#f9f9f9;padding:10px;border-radius:8px;margin-bottom:8px}
 </style>
 </head>
 <body>
-<header>
-<h1>🌋 FloresGo</h1>
-<p>Jelajahi Keindahan Pulau Flores</p>
-<a href="admin.html">Masuk Admin</a>
-</header>
+
+<h1>FloresGo</h1>
+
 <div class="card">
-<h2>Selamat Datang di FloresGo</h2>
-<p>Temukan destinasi terbaik Labuan Bajo, Danau Kelimutu, Pantai Pink, dan budaya Manggarai.</p>
-<p>Website ini sedang kami siapkan. Silakan hubungi admin untuk info paket wisata.</p>
+<h2>Pesan</h2>
+<input id="dari" placeholder="Dari">
+<input id="ke" placeholder="Ke">
+<input id="nama" placeholder="Nama">
+<button onclick="deal()">KIRIM</button>
+<div id="hasilPesan" style="display:none;margin-top:10px;background:#e8f5e9;padding:10px;border-radius:8px">
+<p id="teksPesan"></p>
 </div>
+</div>
+
+<div class="card">
+<h2>Driver</h2>
+<div id="listDriver"></div>
+</div>
+
+<div class="card">
+<h2>Daftar Sopir</h2>
+<input id="namaSopir" placeholder="Nama">
+<input id="mobilSopir" placeholder="Kendaraan">
+<input id="ruteSopir" placeholder="Rute">
+<input id="waSopir" placeholder="WA">
+<button onclick="daftarSopir()">DAFTAR</button>
+<p id="okSopir" style="display:none;color:green;font-weight:bold">Sukses</p>
+</div>
+
+<div class="card">
+<h2>Ojek</h2>
+<div id="listOjek"></div>
+</div>
+
+<div class="card">
+<h2>Daftar Ojek</h2>
+<input id="namaOjek" placeholder="Nama">
+<input id="motorOjek" placeholder="Motor">
+<input id="ruteOjek" placeholder="Rute">
+<input id="waOjek" placeholder="WA">
+<button onclick="daftarOjek()">DAFTAR</button>
+<p id="okOjek" style="display:none;color:green;font-weight:bold">Sukses</p>
+</div>
+
+<div class="card">
+<h2>Rental</h2>
+<div id="listRental"></div>
+</div>
+
+<div class="card">
+<h2>Daftar Rental</h2>
+<input id="namaRental" placeholder="Nama">
+<input id="mobilRental" placeholder="Kendaraan">
+<input id="ruteRental" placeholder="Rute">
+<input id="waRental" placeholder="WA">
+<button onclick="daftarRental()">DAFTAR</button>
+<p id="okRental" style="display:none;color:green;font-weight:bold">Sukses</p>
+</div>
+
+<script>
+function deal(){
+var dari=document.getElementById('dari').value;
+var ke=document.getElementById('ke').value;
+var nama=document.getElementById('nama').value;
+document.getElementById('hasilPesan').style.display='block';
+document.getElementById('teksPesan').innerHTML=nama+' : '+dari+' - '+ke;
+}
+function daftarSopir(){
+var n=document.getElementById('namaSopir').value;
+var m=document.getElementById('mobilSopir').value;
+var r=document.getElementById('ruteSopir').value;
+var w=document.getElementById('waSopir').value;
+var div=document.createElement('div');
+div.className='driverBox';
+div.innerHTML='<b>'+n+' - '+m+'</b><br>'+r+'<br>WA: '+w;
+document.getElementById('listDriver').appendChild(div);
+document.getElementById('okSopir').style.display='block';
+}
+function daftarOjek(){
+var n=document.getElementById('namaOjek').value;
+var m=document.getElementById('motorOjek').value;
+var r=document.getElementById('ruteOjek').value;
+var w=document.getElementById('waOjek').value;
+var div=document.createElement('div');
+div.className='driverBox';
+div.innerHTML='<b>'+n+' - '+m+'</b><br>'+r+'<br>WA: '+w;
+document.getElementById('listOjek').appendChild(div);
+document.getElementById('okOjek').style.display='block';
+}
+function daftarRental(){
+var n=document.getElementById('namaRental').value;
+var m=document.getElementById('mobilRental').value;
+var r=document.getElementById('ruteRental').value;
+var w=document.getElementById('waRental').value;
+var div=document.createElement('div');
+div.className='driverBox';
+div.innerHTML='<b>'+n+' - '+m+'</b><br>'+r+'<br>WA: '+w;
+document.getElementById('listRental').appendChild(div);
+document.getElementById('okRental').style.display='block';
+}
+</script>
+
 </body>
 </html>
