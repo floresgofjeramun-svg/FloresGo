@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>FloresGo - Ojek Travel Rental Flores</title>
+<title>FloresGo Fjeramun</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
@@ -11,135 +11,129 @@
 html,body{height:100%;overflow:hidden;background:#f5f5f5}
 #app{height:100vh;display:flex;flex-direction:column;max-width:480px;margin:0 auto;background:white;position:relative;box-shadow:0 0 20px rgba(0,0,0,.15)}
 .topbar{background:#0f766e;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;z-index:1000}
-.topbar b{font-size:22px}
-.topbar small{display:block;font-size:11px;opacity:.9}
+.topbar b{font-size:22px}.topbar small{display:block;font-size:11px;opacity:.9}
 .topbar .avatar{width:38px;height:38px;background:white;color:#0f766e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold}
-.topbar .notif{position:relative;font-size:22px}
-.topbar .notif i{position:absolute;top:-2px;right:-2px;background:#ef4444;width:10px;height:10px;border-radius:50%;border:2px solid #0f766e}
-.pages{flex:1;overflow-y:auto;position:relative}
-.page{display:none;height:100%;overflow-y:auto;padding-bottom:20px}
-.page.active{display:block}
+.pages{flex:1;overflow-y:auto;position:relative}.page{display:none;height:100%;overflow-y:auto;padding-bottom:20px}.page.active{display:block}
 .search{margin:12px;background:#f1f5f9;border-radius:30px;padding:12px 16px;display:flex;gap:8px;color:#64748b;font-size:14px}
 .promo{margin:0 12px;background:linear-gradient(135deg,#0f766e,#14b8a6);color:white;border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center}
-.promo h3{font-size:17px}
-.promo p{font-size:12px;opacity:.9;margin-top:4px}
-.promo span{font-size:36px}
+.promo h3{font-size:17px}.promo p{font-size:12px;opacity:.9;margin-top:4px}.promo span{font-size:36px}
 .promoBtn{background:white;color:#0f766e;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;margin-top:8px}
-.section{padding:14px 12px 0}
-.section h3{font-size:15px;margin-bottom:10px}
+.section{padding:14px 12px 0}.section h3{font-size:15px;margin-bottom:10px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .card{background:#f8fafc;border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;border:1px solid #f1f5f9}
-.card span{font-size:28px}
-.card p{font-size:12px;font-weight:bold;margin-top:4px}
-.card small{font-size:10px;color:#64748b}
+.card span{font-size:28px}.card p{font-size:12px;font-weight:bold;margin-top:4px}.card small{font-size:10px;color:#64748b}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .card2{border-radius:14px;overflow:hidden;position:relative;height:110px;cursor:pointer}
-.card2 img{width:100%;height:100%;object-fit:cover}
-.card2 div{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:white;padding:8px;font-size:13px;font-weight:bold}
+.card2 img{width:100%;height:100%;object-fit:cover}.card2 div{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:white;padding:8px;font-size:13px;font-weight:bold}
 .item{background:white;border:1px solid #f1f5f9;border-radius:14px;padding:14px;margin:0 12px 10px}
 label{font-size:12px;font-weight:bold;color:#334155}
 input,select,textarea{width:100%;padding:13px;margin:7px 0 12px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-size:14px}
 .btn{background:#0f766e;color:white;border:none;width:100%;padding:14px;border-radius:14px;font-weight:bold;font-size:15px;cursor:pointer}
-.btn-orange{background:#f59e0b}
-.btn-outline{background:white;color:#0f766e;border:1px solid #0f766e}
+.btn-orange{background:#f59e0b}.btn-outline{background:white;color:#0f766e;border:1px solid #0f766e}
 .badge{background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
 .badge2{background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
 .badgeBlue{background:#dbeafe;color:#1e40af;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
-#map{height:280px;border-radius:14px;margin:8px 0;z-index:1}
-#mapHome{height:220px;border-radius:14px;z-index:1}
-.track{display:flex;align-items:center;gap:8px;margin:10px 0}
-.trackDot{width:28px;height:28px;border-radius:50%;background:#0f766e;color:white;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
-.trackDot.off{background:#e2e8f0;color:#94a3b8}
-.trackLine{flex:1;height:2px;background:#e2e8f0}
-.bottom{height:68px;background:white;display:flex;border-top:1px solid #eee;z-index:1000}
-.bottom button{flex:1;border:none;background:white;font-size:11px;color:#94a3b8;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.bottom button.active{color:#0f766e;font-weight:bold}
-.bottom button span{font-size:22px}
+#map{height:340px;border-radius:14px;margin:8px 0;z-index:1}#mapHome{height:300px;border-radius:14px;z-index:1}
+.mapBtns{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.mapBtns button{flex:1;padding:9px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer}.mapBtns button.active{background:#0f766e;color:white}
+.mapSearch{display:flex;gap:6px;margin:8px 0}.mapSearch input{margin:0;flex:1}.mapSearch button{background:#0f766e;color:white;border:none;padding:0 16px;border-radius:12px;font-weight:bold;white-space:nowrap}
+.travelBox{display:flex;gap:8px;margin:7px 0 12px}.travelBox button{flex:1;padding:12px;border:2px solid #e2e8f0;background:#f8fafc;border-radius:14px;font-weight:bold;font-size:13px;cursor:pointer}.travelBox button.active{border-color:#0f766e;background:#ecfdf5;color:#0f766e}
+.ruteBox{display:flex;gap:8px;margin:7px 0}.ruteBox button{flex:1;padding:14px;border:2px solid #e2e8f0;background:#fff;border-radius:16px;font-weight:bold;cursor:pointer;text-align:left}.ruteBox button.active{border-color:#0f766e;background:#ecfdf5}
+.ruteBox small{font-weight:normal;color:#64748b;font-size:11px;display:block;margin-top:4px;line-height:1.4}
+.routeChip{display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;padding:7px 11px;border-radius:20px;font-size:12px;margin:0 6px 6px 0;cursor:pointer}.routeChip.active{background:#0f766e;color:white;border-color:#0f766e}
+.stopList{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:8px 0;font-size:13px;line-height:1.9}
+.track{display:flex;align-items:center;gap:8px;margin:10px 0}.trackDot{width:28px;height:28px;border-radius:50%;background:#0f766e;color:white;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}.trackDot.off{background:#e2e8f0;color:#94a3b8}.trackLine{flex:1;height:2px;background:#e2e8f0}
+.bottom{height:68px;background:white;display:flex;border-top:1px solid #eee;z-index:1000}.bottom button{flex:1;border:none;background:white;font-size:11px;color:#94a3b8;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.bottom button.active{color:#0f766e;font-weight:bold}.bottom button span{font-size:22px}
 .centerBtn div{width:52px;height:52px;background:#0f766e;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin-top:-28px;box-shadow:0 4px 12px rgba(15,118,110,.4);border:4px solid white}
 .chatBtn{position:absolute;bottom:82px;right:14px;width:56px;height:56px;border-radius:50%;background:#0f766e;color:white;font-size:24px;border:none;z-index:1001;box-shadow:0 6px 16px rgba(0,0,0,.3);cursor:pointer}
 .chatBox{position:absolute;bottom:0;left:0;right:0;top:0;background:white;display:none;flex-direction:column;z-index:1002}
-.chatHead{background:#0f766e;color:white;padding:14px;display:flex;justify-content:space-between;align-items:center}
-.chatBody{flex:1;overflow-y:auto;padding:14px;background:#f8fafc}
-.msg{background:white;border:1px solid #e2e8f0;padding:10px 13px;border-radius:16px;border-bottom-left-radius:4px;margin-bottom:9px;max-width:85%;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.msg.me{background:#0f766e;color:white;margin-left:auto;border-bottom-right-radius:4px;border-bottom-left-radius:16px}
-.quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:white}
-.quick button{background:#ecfdf5;border:1px solid #ccfbf1;padding:7px 11px;border-radius:20px;font-size:12px;cursor:pointer}
-.chatInput{display:flex;padding:10px;gap:8px;border-top:1px solid #eee;background:white}
-.chatInput input{margin:0;background:#f1f5f9}
-.chatInput button{background:#0f766e;color:white;border:none;padding:0 16px;border-radius:12px;font-size:18px}
-.modal{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:1003}
-.modalBox{background:white;width:100%;border-radius:22px 22px 0 0;padding:20px;max-height:85%;overflow-y:auto}
-.close{float:right;font-size:22px;cursor:pointer}
-#splash{position:absolute;top:0;left:0;right:0;bottom:0;background:#0f766e;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2000;text-align:center;padding:20px}
-#splash h1{font-size:42px}
-#splash p{opacity:.9;margin-top:8px}
+.chatHead{background:#0f766e;color:white;padding:14px;display:flex;justify-content:space-between;align-items:center}.chatBody{flex:1;overflow-y:auto;padding:14px;background:#f8fafc}
+.msg{background:white;border:1px solid #e2e8f0;padding:10px 13px;border-radius:16px;border-bottom-left-radius:4px;margin-bottom:9px;max-width:85%;font-size:14px}.msg.me{background:#0f766e;color:white;margin-left:auto;border-bottom-right-radius:4px;border-bottom-left-radius:16px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:white}.quick button{background:#ecfdf5;border:1px solid #ccfbf1;padding:7px 11px;border-radius:20px;font-size:12px;cursor:pointer}
+.chatInput{display:flex;padding:10px;gap:8px;border-top:1px solid #eee;background:white}.chatInput input{margin:0;background:#f1f5f9}.chatInput button{background:#0f766e;color:white;border:none;padding:0 16px;border-radius:12px;font-size:18px}
+.modal{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:1003}.modalBox{background:white;width:100%;border-radius:22px 22px 0 0;padding:20px;max-height:85%;overflow-y:auto}.close{float:right;font-size:22px;cursor:pointer}
+#splash{position:absolute;top:0;left:0;right:0;bottom:0;background:#0f766e;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2000;text-align:center;padding:20px}#splash h1{font-size:42px}#splash p{opacity:.9;margin-top:8px}
 </style>
 </head>
 <body>
 <div id="app">
-<div id="splash"><div style="font-size:70px">🛵</div><h1>FloresGo</h1><p>Ojek • Travel • Rental • Pickup<br>Seluruh Flores</p><p style="margin-top:20px;font-size:13px">Memuat peta & sopir terdekat...</p></div>
-<div class="topbar"><div><b>FloresGo</b><small>📍 <span id="topLokasi">Ruteng, Flores</span> ▼</small></div><div style="display:flex;gap:14px;align-items:center"><div class="notif">🔔<i></i></div><div class="avatar" onclick="show('akun')">P</div></div></div>
+<div id="splash"><div style="font-size:70px">🛵</div><h1>FloresGo</h1><p>Ojek • Travel • Rental • Pickup<br>Seluruh Flores</p><p style="margin-top:20px;font-size:13px">Memuat peta satelit...</p></div>
+<div class="topbar"><div><b>FloresGo</b><small>📍 <span id="topLokasi">Ruteng, Flores</span> ▼</small></div><div style="display:flex;gap:14px;align-items:center"><div style="font-size:22px">🔔</div><div class="avatar" onclick="show('akun')">P</div></div></div>
 <div class="pages">
 <div id="home" class="page active">
 <div class="search" onclick="show('pesan')">🔍 &nbsp; Mau kemana hari ini? &nbsp; <span style="margin-left:auto">🎤</span></div>
-<div class="promo"><div><h3>Promo Travel 🚐</h3><p>Ruteng - Labuan Bajo cuma Rp 130rb<br>Berlaku hari ini!</p><button class="promoBtn" onclick="pilihLayanan('Travel')">Pesan Travel →</button></div><span>🚐</span></div>
+<div class="promo"><div><h3>Travel Flores 🚐</h3><p>Rute 1 & Rute 2<br>Berangkat Setiap Hari!</p><button class="promoBtn" onclick="pilihLayanan('Travel')">Pesan Travel →</button></div><span>🚐</span></div>
 <div class="section"><h3>Layanan Kami</h3><div class="grid">
-<div class="card" onclick="pilihLayanan('Ojek')"><span>🛵</span><p>Ojek</p><small>Rp 10rb</small></div>
+<div class="card" onclick="pilihLayanan('Ojek')"><span>🛵</span><p>Ojek</p><small>Antar Jemput</small></div>
 <div class="card" onclick="pilihLayanan('Pickup')"><span>🛻</span><p>Pickup</p><small>Barang</small></div>
-<div class="card" onclick="pilihLayanan('Travel')"><span>🚐</span><p>Travel</p><small>Antar Kota</small></div>
+<div class="card" onclick="pilihTravel('antar')"><span>🚐</span><p>Travel Antar</p><small>Antar Kota</small></div>
+<div class="card" onclick="pilihTravel('dalam')"><span>🚕</span><p>Travel Dalam</p><small>Dalam Kota</small></div>
 <div class="card" onclick="pilihLayanan('Dump Truck')"><span>🚚</span><p>Truck</p><small>Material</small></div>
 <div class="card" onclick="pilihLayanan('Bemo')"><span>🚍</span><p>Bemo</p><small>Kota</small></div>
 <div class="card" onclick="pilihLayanan('Rental')"><span>🚗</span><p>Rental</p><small>Harian</small></div>
-<div class="card" onclick="show('pesan')"><span>📦</span><p>Paket</p><small>Kirim</small></div>
-<div class="card" onclick="toggleChat()"><span>💬</span><p>Chat AI</p><small>24 Jam</small></div>
+<div class="card" onclick="toggleChat()"><span>💬</span><p>Chat Admin</p><small>24 Jam</small></div>
 </div></div>
-<div class="section"><h3>📍 Peta Layanan - Seluruh Flores</h3><div id="mapHome"></div><p style="font-size:12px;color:#64748b;margin-top:6px">Tap pin untuk lihat sopir di kota itu. Labuan Bajo • Ruteng • Bajawa • Ende • Maumere • Larantuka</p></div>
-<div class="section"><h3>🔥 Populer di Flores</h3><div class="grid2">
-<div class="card2" onclick="pilihLayanan('Travel')"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400"><div>Labuan Bajo Trip 🚐<br><small>Rp 150rb</small></div></div>
-<div class="card2" onclick="pilihLayanan('Ojek')"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=400"><div>Ojek Ruteng 🛵<br><small>Rp 10rb</small></div></div>
-</div></div>
-<div class="section"><div class="item" style="margin:0"><b>⭐ Kenapa FloresGo?</b><p style="font-size:13px;margin-top:6px;line-height:1.6">✅ Sopir lokal Flores terverifikasi<br>✅ Harga jelas di awal, tanpa nego<br>✅ Nomor HP disembunyikan 🔒<br>✅ Live Chat AI 24 Jam<br>✅ Peta real-time & tracking sopir</p></div></div>
+<div class="section"><h3>🛣️ Rute Travel Kami</h3>
+<div class="item" style="margin:0 0 10px;cursor:pointer" onclick="pilihRuteBesar(1)"><b>🛣️ RUTE 1 - Trans Flores</b><p style="font-size:12px;color:#64748b;margin-top:4px;line-height:1.6">Labuan Bajo → Lembor → Cangar → Ruteng → Borong → Aimere → Bajawa → Ende → Maumere → Larantuka</p><span class="badge">10 Kota • Antar Kota</span></div>
+<div class="item" style="margin:0;cursor:pointer" onclick="pilihRuteBesar(2)"><b>🛣️ RUTE 2 - Labuan Bajo Barat</b><p style="font-size:12px;color:#64748b;margin-top:4px;line-height:1.6">Labuan Bajo → Terang → Pacar → Golowelu</p><span class="badgeBlue">4 Kota • Dekat Labuan Bajo</span></div>
+</div>
+<div class="section"><h3>📍 Peta Layanan - Cari Kota Lain di Sini</h3>
+<p style="font-size:12px;color:#64748b;margin:4px 0 8px">Kota lain tidak ada di Rute 1 / Rute 2? Ketik saja di bawah, peta satelit langsung cari.</p>
+<div class="mapSearch"><input id="cariHome" placeholder="Cari kota / kampung lain... Misal: Reo, Riung, Detusoko"><button onclick="cariDiPeta('home')">🔍 Cari</button></div>
+<div class="mapBtns"><button id="btnSatHome" class="active" onclick="gantiModePeta('satelit','home')">🛰️ Satelit</button><button id="btnBiasaHome" onclick="gantiModePeta('biasa','home')">🗺️ Peta Biasa</button><button id="btnJalanHome" onclick="gantiModePeta('jalan','home')">🛣️ Jalan</button></div>
+<div id="mapHome"></div><p id="hasilHome" style="font-size:12px;color:#0f766e;margin-top:6px"></p></div>
+<div class="section"><div class="item" style="margin:0"><b>⭐ Kenapa FloresGo Fjeramun?</b><p style="font-size:13px;margin-top:6px;line-height:1.6">✅ Rute 1 Trans Flores & Rute 2 Labuan Bajo Barat<br>✅ Kota lain tinggal cari di peta satelit<br>✅ Travel Antar Kota & Dalam Kota<br>✅ Harga tanya admin / sopir langsung<br>✅ Nomor HP disembunyikan 🔒<br>✅ Chat Admin 24 Jam</p></div></div>
 <div style="height:20px"></div>
 </div>
 <div id="pesan" class="page">
 <div style="padding:12px">
 <h3>📝 Pesan Layanan</h3>
-<label>Layanan</label><select id="layanan"><option>Ojek</option><option>Pickup</option><option>Travel</option><option>Dump Truck</option><option>Bemo</option><option>Rental</option><option>Paket</option></select>
-<label>📍 Pilih Kota Kamu</label>
-<select id="jemputKota" onchange="gantiKota(this.value)">
-<option value="-8.613,120.465|Ruteng">Ruteng</option>
-<option value="-8.49,119.88|Labuan Bajo">Labuan Bajo</option>
-<option value="-8.81,120.96|Bajawa">Bajawa</option>
-<option value="-8.84,121.65|Ende">Ende</option>
-<option value="-8.62,122.21|Maumere">Maumere</option>
-<option value="-8.27,122.98|Larantuka">Larantuka</option>
-<option value="-8.5,120.3|Borong">Borong</option>
-<option value="-8.47,120.0|Reo">Reo</option>
-</select>
-<label>📍 Pilih Titik Jemput di Peta (Tap Peta / Geser Pin)</label>
+<label>Layanan</label><select id="layanan" onchange="cekLayanan()"><option>Ojek</option><option>Pickup</option><option>Travel</option><option>Dump Truck</option><option>Bemo</option><option>Rental</option><option>Paket</option></select>
+<div id="boxTravel" style="display:none">
+<label>🚐 Jenis Travel</label>
+<div class="travelBox"><button id="tAntar" class="active" onclick="setJenisTravel('Antar Kota')">🚐 Antar Kota</button><button id="tDalam" onclick="setJenisTravel('Dalam Kota')">🚕 Dalam Kota</button></div>
+<label>🛣️ Pilih Rute Travel</label>
+<div class="ruteBox">
+<button id="btnRute1" class="active" onclick="setRuteBesar(1)">🛣️ RUTE 1<small>Labuan Bajo - Lembor - Cangar - Ruteng - Borong - Aimere - Bajawa - Ende - Maumere - Larantuka</small></button>
+<button id="btnRute2" onclick="setRuteBesar(2)">🛣️ RUTE 2<small>Labuan Bajo - Terang - Pacar - Golowelu</small></button>
+</div>
+<div id="detailRute1" class="stopList"><b>RUTE 1 - Pemberhentian:</b><br>📍 1. Labuan Bajo<br>📍 2. Lembor<br>📍 3. Cangar<br>📍 4. Ruteng<br>📍 5. Borong<br>📍 6. Aimere<br>📍 7. Bajawa<br>📍 8. Ende<br>📍 9. Maumere<br>📍 10. Larantuka</div>
+<div id="detailRute2" class="stopList" style="display:none"><b>RUTE 2 - Pemberhentian:</b><br>📍 1. Labuan Bajo<br>📍 2. Terang<br>📍 3. Pacar<br>📍 4. Golowelu</div>
+<label>Naik Dari - Turun Di (Tap Kota)</label>
+<div id="chipRute"></div>
+<label>🗓️ Jadwal Travel</label><select id="jadwalTravel"><option>Pagi - 07:00</option><option>Pagi - 09:00</option><option>Siang - 12:00</option><option>Sore - 15:00</option><option>Malam - 19:00</option><option>Sekarang / Fleksibel</option></select>
+<label>💺 Jumlah Penumpang</label><select id="penumpang"><option>1 Orang</option><option>2 Orang</option><option>3 Orang</option><option>4 Orang</option><option>5 Orang</option><option>6+ / Rombongan</option></select>
+</div>
+<label>🛰️ Kota Lain? Cari di Peta Satelit Saja</label>
+<p style="font-size:12px;color:#64748b;margin-bottom:6px">Kota tidak ada di Rute 1 / Rute 2? Ketik nama kota / kampung, peta langsung geser ke situ. Lalu geser pin ke titik jemputmu.</p>
+<div class="mapSearch"><input id="cariPesan" placeholder="Cari kota / kampung lain... Misal: Reo, Riung, Wolowaru"><button onclick="cariDiPeta('pesan')">🔍 Cari</button></div>
+<p style="font-size:12px;color:#64748b">Contoh cepat:</p>
+<div style="margin-bottom:8px"><span class="routeChip" onclick="cariCepat('Reo','pesan')">Reo</span><span class="routeChip" onclick="cariCepat('Riung','pesan')">Riung</span><span class="routeChip" onclick="cariCepat('Detusoko','pesan')">Detusoko</span><span class="routeChip" onclick="cariCepat('Wolowaru','pesan')">Wolowaru</span><span class="routeChip" onclick="cariCepat('Paga','pesan')">Paga</span><span class="routeChip" onclick="cariCepat('Lela','pesan')">Lela</span></div>
+<div class="mapBtns"><button id="btnSatPesan" class="active" onclick="gantiModePeta('satelit','pesan')">🛰️ Satelit</button><button id="btnBiasaPesan" onclick="gantiModePeta('biasa','pesan')">🗺️ Peta Biasa</button><button id="btnJalanPesan" onclick="gantiModePeta('jalan','pesan')">🛣️ Jalan</button></div>
 <div id="map"></div>
 <p id="lokasiText" style="font-size:13px;font-weight:bold;color:#0f766e">📍 Lokasi: Ruteng, Flores</p>
+<p id="hasilPesan" style="font-size:12px;color:#0f766e"></p>
 <input id="detailJemput" placeholder="Detail - Nama Kampung / Jalan / Patokan / Warung">
-<label>🎯 Tujuan</label><input id="tujuan" placeholder="Tujuan - Bandara / Hotel / Kampung">
+<label>🎯 Tujuan</label><input id="tujuan" placeholder="Tujuan - Pilih Rute 1 / Rute 2, atau cari di peta satelit">
 <label>👤 Nama Kamu</label><input id="nama" placeholder="Nama Kamu">
 <label>💳 Metode Pembayaran</label><select id="bayar"><option>Tunai ke Sopir</option><option>QRIS</option><option>Transfer</option></select>
-<label>📝 Catatan untuk Sopir</label><textarea id="catatan" rows="2" placeholder="Contoh: Jemput jam 8 pagi, bawa helm 2"></textarea>
-<div style="background:#f0fdf4;border-radius:12px;padding:12px;font-size:13px;margin-bottom:10px">💰 <b>Estimasi Harga:</b> <span id="estimasi">Rp 10.000 - Rp 30.000</span><br>⏱️ <b>Estimasi Waktu:</b> Sopir tiba 5-10 menit<br>🔒 Nomor HP disembunyikan. Chat hanya lewat aplikasi.</div>
+<label>📝 Catatan untuk Sopir</label><textarea id="catatan" rows="2" placeholder="Contoh: Naik di Lembor, turun di Ruteng, jam 8 pagi"></textarea>
+<div style="background:#f0fdf4;border-radius:12px;padding:12px;font-size:13px;margin-bottom:10px">⏱️ <b>Estimasi Waktu:</b> Sopir tiba 5-10 menit<br>💬 <b>Harga:</b> Tanya / nego langsung dengan admin / sopir di chat<br>🔒 Nomor HP disembunyikan. Chat hanya lewat aplikasi.</div>
 <button class="btn" onclick="kirimPesanan()">🚀 Pesan Sekarang</button>
 </div>
 </div>
 <div id="riwayat" class="page">
 <div style="padding:12px"><h3>📋 Riwayat & Tracking</h3>
 <div id="listRiwayat"></div>
-<div class="item"><b>🛵 Ojek - Ruteng ke Cancar</b><p style="font-size:13px;margin:6px 0">Rp 30.000 • Tunai • 12 Nov 2026</p><span class="badge">✅ Selesai</span> <span class="badgeBlue">⭐ Beri Rating</span></div>
-<div class="item"><b>🚐 Travel - Ruteng ke Labuan Bajo</b><p style="font-size:13px;margin:6px 0">Rp 150.000 • QRIS • 10 Nov 2026</p><span class="badge">✅ Selesai</span></div>
+<div class="item"><b>🚐 Travel Rute 1 - Ruteng ke Labuan Bajo</b><p style="font-size:13px;margin:6px 0">Rute 1 Trans Flores • QRIS • 10 Nov 2026</p><span class="badge">✅ Selesai</span></div>
+<div class="item"><b>🚐 Travel Rute 2 - Labuan Bajo ke Golowelu</b><p style="font-size:13px;margin:6px 0">Rute 2 Labuan Bajo Barat • Tunai • 9 Nov 2026</p><span class="badge">✅ Selesai</span></div>
+<div class="item"><b>🛵 Ojek - Ruteng ke Cangar</b><p style="font-size:13px;margin:6px 0">Tunai • 12 Nov 2026</p><span class="badge">✅ Selesai</span></div>
 </div>
 </div>
 <div id="akun" class="page">
 <div style="padding:12px;text-align:center"><div style="width:80px;height:80px;background:#0f766e;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto">P</div><h3 style="margin-top:10px" id="namaTampil">Pallenk</h3><p style="font-size:13px;color:#64748b">⭐ 4.9 • 24 perjalanan • Member sejak 2026</p><p><span class="badge">✅ Terverifikasi</span></p></div>
-<div class="item"><h3>👤 Akun Saya</h3><label>Nama Kamu</label><input id="namaAkun" placeholder="Tulis nama kamu" value="Pallenk"><label>Lokasi Kamu</label><select id="lokasiAkun"><option>Ruteng</option><option>Labuan Bajo</option><option>Bajawa</option><option>Ende</option><option>Maumere</option><option>Larantuka</option><option>Borong</option><option>Reo</option></select><label>Nomor HP (Disembunyikan)</label><input id="hpAkun" placeholder="Nomor HP Kamu"><p style="font-size:12px;color:#666">Tampilan untuk sopir: <b id="hpMask">0812-xxxx-xxxx</b> 🔒</p><button class="btn" onclick="simpanAkun()">Simpan Akun</button><p id="hasilAkun" style="margin-top:10px;font-size:14px"></p></div>
-<div class="item"><b>⚙️ Pengaturan</b><p style="font-size:14px;line-height:2;margin-top:6px">🔔 Notifikasi - Aktif<br>🌐 Bahasa - Indonesia<br>💳 Pembayaran Tersimpan<br>📍 Alamat Favorit - Rumah, Kantor<br>❓ Bantuan & Live Chat<br>📄 Kebijakan Privasi & Keamanan<br>🚪 Keluar</p></div>
-<div class="item"><b>🎁 Kode Referral Kamu</b><p style="font-size:13px;margin-top:6px">Bagikan kode <b>FLORESGO-PALLENK</b> dapat Rp 10rb!</p><button class="btn btn-orange" style="margin-top:8px" onclick="alert('Link referral disalin!')">Bagikan Kode</button></div>
+<div class="item"><h3>👤 Akun Saya</h3><label>Nama Kamu</label><input id="namaAkun" placeholder="Tulis nama kamu" value="Pallenk"><label>Lokasi Kamu</label><select id="lokasiAkun"><option>Ruteng</option><option>Labuan Bajo</option><option>Kota Lain - Cari di Peta</option></select><label>Nomor HP (Disembunyikan)</label><input id="hpAkun" placeholder="Nomor HP Kamu"><p style="font-size:12px;color:#666">Tampilan untuk sopir: <b id="hpMask">0812-xxxx-xxxx</b> 🔒</p><button class="btn" onclick="simpanAkun()">Simpan Akun</button><p id="hasilAkun" style="margin-top:10px;font-size:14px"></p></div>
+<div class="item"><b>⚙️ Pengaturan</b><p style="font-size:14px;line-height:2;margin-top:6px">🔔 Notifikasi - Aktif<br>🌐 Bahasa - Indonesia<br>💳 Pembayaran Tersimpan<br>📍 Alamat Favorit - Rumah, Kantor<br>❓ Bantuan & Chat Admin<br>📄 Kebijakan Privasi & Keamanan<br>🚪 Keluar</p></div>
+<div class="item"><b>🎁 Kode Referral Kamu</b><p style="font-size:13px;margin-top:6px">Bagikan kode <b>FLORESGO-FJERAMUN</b></p><button class="btn btn-orange" style="margin-top:8px" onclick="alert('Link referral disalin!')">Bagikan Kode</button></div>
 </div>
 </div>
 <div class="bottom">
@@ -151,61 +145,41 @@ input,select,textarea{width:100%;padding:13px;margin:7px 0 12px;border:1px solid
 </div>
 <button class="chatBtn" onclick="toggleChat()">💬</button>
 <div class="chatBox" id="chatBox">
-<div class="chatHead"><div><b>FloresGo Assistant 🤖</b><br><small>🟢 Online - Balas &lt; 1 menit • Nomor disembunyikan</small></div><span onclick="toggleChat()" style="cursor:pointer;font-size:22px">✕</span></div>
-<div class="chatBody" id="chatBody"><div class="msg">Halo! 👋 Saya asisten AI FloresGo. Mau pesan Ojek, Travel, Rental? Atau mau cek harga? Saya bantu ya. Pilih saja titik jemput kamu di peta 🗺️</div></div>
-<div class="quick"><button onclick="quickChat('Mau pesan Ojek')">🛵 Pesan Ojek</button><button onclick="quickChat('Cek harga Travel')">💰 Cek Harga</button><button onclick="quickChat('Dimana sopir saya?')">📍 Sopir Saya</button><button onclick="quickChat('Hubungi Admin')">👨‍💼 Admin</button></div>
-<div class="chatInput"><input id="chatInput" placeholder="Ketik pesan..."><button onclick="sendChat()">➤</button></div>
+<div class="chatHead"><div><b>Chat Admin FloresGo Fjeramun 👨‍💼</b><br><small>🟢 Online - Balas &lt; 1 menit • Nomor disembunyikan</small></div><span onclick="toggleChat()" style="cursor:pointer;font-size:22px">✕</span></div>
+<div class="chatBody" id="chatBody"><div class="msg">Halo! 👋 Saya Admin FloresGo Fjeramun. Mau Travel Rute 1 / Rute 2? Kalau kota lain, tinggal cari saja di peta satelit, ketik nama kampungnya, peta langsung geser ke situ. Harga tanya saya langsung ya.</div></div>
+<div class="quick"><button onclick="quickChat('Mau Travel Rute 1')">🛣️ Rute 1</button><button onclick="quickChat('Mau Travel Rute 2')">🛣️ Rute 2</button><button onclick="quickChat('Mau cari kota lain di peta')">🛰️ Cari Kota Lain</button><button onclick="quickChat('Mau tanya harga')">💬 Tanya Harga</button></div>
+<div class="chatInput"><input id="chatInput" placeholder="Chat Admin..."><button onclick="sendChat()">➤</button></div>
 </div>
-<div class="modal" id="modalSukses"><div class="modalBox"><span class="close" onclick="tutupModal()">✕</span><div style="text-align:center"><div style="font-size:60px">✅</div><h3>Pesanan Terkirim!</h3><p style="font-size:14px;color:#64748b;margin:8px 0">Sopir terdekat sedang dicarikan.<br>Kamu bisa tracking di Riwayat.</p><div class="track"><div class="trackDot">✓</div><div class="trackLine"></div><div class="trackDot">🔍</div><div class="trackLine"></div><div class="trackDot off">🛵</div><div class="trackLine"></div><div class="trackDot off">✅</div></div><p style="font-size:12px">Dipesan → Mencari Sopir → Sopir Jalan → Selesai</p><button class="btn" style="margin-top:12px" onclick="tutupModal();show('riwayat')">Lihat Riwayat →</button><button class="btn btn-outline" style="margin-top:8px" onclick="tutupModal();toggleChat()">Chat AI 💬</button></div></div></div>
+<div class="modal" id="modalSukses"><div class="modalBox"><span class="close" onclick="tutupModal()">✕</span><div style="text-align:center"><div style="font-size:60px">✅</div><h3>Pesanan Terkirim!</h3><p style="font-size:14px;color:#64748b;margin:8px 0">Admin & sopir terdekat sedang dicarikan.<br>Kamu bisa tracking di Riwayat.</p><div class="track"><div class="trackDot">✓</div><div class="trackLine"></div><div class="trackDot">🔍</div><div class="trackLine"></div><div class="trackDot off">🛵</div><div class="trackLine"></div><div class="trackDot off">✅</div></div><p style="font-size:12px">Dipesan → Mencari Sopir → Sopir Jalan → Selesai</p><button class="btn" style="margin-top:12px" onclick="tutupModal();show('riwayat')">Lihat Riwayat →</button><button class="btn btn-outline" style="margin-top:8px" onclick="tutupModal();toggleChat()">Chat Admin 💬</button></div></div></div>
 </div>
 <script>
-let map,marker,mapHome;
-function initMaps(){
-if(!map){
-map=L.map('map').setView([-8.613,120.465],13);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
-marker=L.marker([-8.613,120.465],{draggable:true}).addTo(map).bindPopup('Titik Jemput Kamu 📍').openPopup();
-marker.on('dragend',()=>{let p=marker.getLatLng();document.getElementById('lokasiText').innerText='📍 Lokasi: Pin di peta ('+p.lat.toFixed(4)+', '+p.lng.toFixed(4)+')';});
-map.on('click',e=>{marker.setLatLng(e.latlng);document.getElementById('lokasiText').innerText='📍 Lokasi: Pin di peta ('+e.latlng.lat.toFixed(4)+', '+e.latlng.lng.toFixed(4)+')';});
-}
-if(!mapHome){
-mapHome=L.map('mapHome').setView([-8.65,120.8],8);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(mapHome);
-[[-8.49,119.88,'Labuan Bajo'],[-8.613,120.465,'Ruteng'],[-8.81,120.96,'Bajawa'],[-8.84,121.65,'Ende'],[-8.62,122.21,'Maumere'],[-8.27,122.98,'Larantuka']].forEach(c=>{L.marker([c[0],c[1]]).addTo(mapHome).bindPopup('<b>'+c[2]+'</b><br>✅ FloresGo Tersedia<br>🛵 12 sopir online');});
-}
-setTimeout(()=>{if(map)map.invalidateSize();if(mapHome)mapHome.invalidateSize();},400);
-}
-function show(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
-let btn=document.getElementById('b-'+id);if(btn)btn.classList.add('active');
-if(id=='pesan'||id=='home')initMaps();
-document.querySelector('.pages').scrollTop=0;
-}
-function pilihLayanan(n){document.getElementById('layanan').value=n;if(n=='Ojek')document.getElementById('estimasi').innerText='Rp 10.000 - Rp 30.000';if(n=='Travel')document.getElementById('estimasi').innerText='Rp 130.000 - Rp 150.000';if(n=='Rental')document.getElementById('estimasi').innerText='Rp 350.000 / hari';show('pesan');}
-function gantiKota(v){let parts=v.split('|');let coords=parts[0].split(',');let nama=parts[1];let lat=parseFloat(coords[0]),lng=parseFloat(coords[1]);if(map){map.setView([lat,lng],13);marker.setLatLng([lat,lng]);}document.getElementById('lokasiText').innerText='📍 Lokasi: '+nama+', Flores';document.getElementById('topLokasi').innerText=nama+', Flores';}
-function kirimPesanan(){
-let l=document.getElementById('layanan').value;
-let t=document.getElementById('tujuan').value;
-let n=document.getElementById('nama').value||'Pelanggan';
-let lok=document.getElementById('lokasiText').innerText;
-let bayar=document.getElementById('bayar').value;
-if(!t){alert('Isi dulu tujuan kamu');return;}
-let kode='FG'+Math.floor(Math.random()*9000+1000);
-let html='<div class="item"><b>'+l+' - ke '+t+'</b><p style="font-size:13px;margin:6px 0">'+lok+'<br>💳 '+bayar+' • '+n+'</p><div class="track"><div class="trackDot">✓</div><div class="trackLine"></div><div class="trackDot">🔍</div><div class="trackLine"></div><div class="trackDot off">🛵</div></div><p><span class="badge2">🔍 Mencari Sopir...</span></p><p style="font-size:12px;margin-top:6px">Pesanan #'+kode+' | Nomor disembunyikan 🔒 | <a href="#" onclick="toggleChat()">Chat Sopir 💬</a></p></div>';
-document.getElementById('listRiwayat').innerHTML=html+document.getElementById('listRiwayat').innerHTML;
-document.getElementById('modalSukses').style.display='flex';
-}
+let map,marker,mapHome;let layerPesan,layerHome;let layersPesan={},layersHome={};let jenisTravel='Antar Kota';let ruteBesar=1;let polyPesan=null;
+let RUTE1=[['Labuan Bajo',-8.49,119.88],['Lembor',-8.71,120.07],['Cangar',-8.58,120.40],['Ruteng',-8.613,120.465],['Borong',-8.80,120.61],['Aimere',-8.83,120.85],['Bajawa',-8.81,120.96],['Ende',-8.84,121.65],['Maumere',-8.62,122.21],['Larantuka',-8.27,122.98]];
+let RUTE2=[['Labuan Bajo',-8.49,119.88],['Terang',-8.52,119.95],['Pacar',-8.55,120.05],['Golowelu',-8.65,120.15]];
+function buatLayers(){return{satelit:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'© Esri Satelit',maxZoom:19}),biasa:L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}),jalan:L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© CARTO',maxZoom:19})}}
+function initMaps(){if(!map){map=L.map('map').setView([-8.613,120.465],11);layersPesan=buatLayers();layersPesan.satelit.addTo(map);layerPesan=layersPesan.satelit;marker=L.marker([-8.613,120.465],{draggable:true}).addTo(map).bindPopup('Titik Jemput Kamu 📍').openPopup();marker.on('dragend',()=>{let p=marker.getLatLng();document.getElementById('lokasiText').innerText='📍 Lokasi: Pin di peta ('+p.lat.toFixed(5)+', '+p.lng.toFixed(5)+')';});map.on('click',e=>{marker.setLatLng(e.latlng);document.getElementById('lokasiText').innerText='📍 Lokasi: Pin di peta ('+e.latlng.lat.toFixed(5)+', '+e.latlng.lng.toFixed(5)+')';});gambarRuteDiPeta(1,map);}if(!mapHome){mapHome=L.map('mapHome').setView([-8.65,120.8],8);layersHome=buatLayers();layersHome.satelit.addTo(mapHome);layerHome=layersHome.satelit;let c1=RUTE1.map(r=>[r[1],r[2]]);let c2=RUTE2.map(r=>[r[1],r[2]]);L.polyline(c1,{color:'#0f766e',weight:4}).addTo(mapHome);L.polyline(c2,{color:'#f59e0b',weight:4}).addTo(mapHome);RUTE1.forEach(r=>{L.marker([r[1],r[2]]).addTo(mapHome).bindPopup('<b>'+r[0]+'</b><br>🛣️ Rute 1');});RUTE2.forEach(r=>{L.marker([r[1],r[2]]).addTo(mapHome).bindPopup('<b>'+r[0]+'</b><br>🛣️ Rute 2');});}setTimeout(()=>{if(map)map.invalidateSize();if(mapHome)mapHome.invalidateSize();},400);renderChipRute();}
+function gambarRuteDiPeta(no,m){let data=no==1?RUTE1:RUTE2;let coords=data.map(r=>[r[1],r[2]]);if(m==map){if(polyPesan)m.removeLayer(polyPesan);polyPesan=L.polyline(coords,{color:no==1?'#0f766e':'#f59e0b',weight:5}).addTo(m);}}
+function gantiModePeta(mode,mana){let m=mana=='home'?mapHome:map;let layers=mana=='home'?layersHome:layersPesan;if(!m)return;if(mana=='home'){if(layerHome)m.removeLayer(layerHome);layerHome=layers[mode];layerHome.addTo(m);document.getElementById('btnSatHome').classList.toggle('active',mode=='satelit');document.getElementById('btnBiasaHome').classList.toggle('active',mode=='biasa');document.getElementById('btnJalanHome').classList.toggle('active',mode=='jalan');}else{if(layerPesan)m.removeLayer(layerPesan);layerPesan=layers[mode];layerPesan.addTo(m);document.getElementById('btnSatPesan').classList.toggle('active',mode=='satelit');document.getElementById('btnBiasaPesan').classList.toggle('active',mode=='biasa');document.getElementById('btnJalanPesan').classList.toggle('active',mode=='jalan');}}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));let btn=document.getElementById('b-'+id);if(btn)btn.classList.add('active');if(id=='pesan'||id=='home')initMaps();document.querySelector('.pages').scrollTop=0;}
+function cekLayanan(){let v=document.getElementById('layanan').value;document.getElementById('boxTravel').style.display=v=='Travel'?'block':'none';}
+function setJenisTravel(j){jenisTravel=j;document.getElementById('tAntar').classList.toggle('active',j=='Antar Kota');document.getElementById('tDalam').classList.toggle('active',j=='Dalam Kota');}
+function setRuteBesar(no){ruteBesar=no;document.getElementById('btnRute1').classList.toggle('active',no==1);document.getElementById('btnRute2').classList.toggle('active',no==2);document.getElementById('detailRute1').style.display=no==1?'block':'none';document.getElementById('detailRute2').style.display=no==2?'block':'none';renderChipRute();if(map)gambarRuteDiPeta(no,map);}
+function pilihRuteBesar(no){document.getElementById('layanan').value='Travel';cekLayanan();setRuteBesar(no);setJenisTravel('Antar Kota');show('pesan');}
+function renderChipRute(){let data=ruteBesar==1?RUTE1:RUTE2;let html='';data.forEach(r=>{html+='<span class="routeChip" onclick="pilihKotaRute(\''+r[0]+'\','+r[1]+','+r[2]+',this)">'+r[0]+'</span>';});document.getElementById('chipRute').innerHTML=html;}
+function pilihKotaRute(nama,lat,lng,el){document.querySelectorAll('#chipRute .routeChip').forEach(c=>c.classList.remove('active'));if(el)el.classList.add('active');document.getElementById('tujuan').value='Travel Rute '+ruteBesar+' - Tujuan: '+nama;document.getElementById('lokasiText').innerText='📍 Lokasi: '+nama+' - Rute '+ruteBesar;if(map){map.setView([lat,lng],13);marker.setLatLng([lat,lng]);}}
+function pilihTravel(jenis){document.getElementById('layanan').value='Travel';cekLayanan();setJenisTravel(jenis=='antar'?'Antar Kota':'Dalam Kota');show('pesan');}
+function pilihLayanan(n){document.getElementById('layanan').value=n;cekLayanan();show('pesan');}
+function cariCepat(nama,mana){if(mana=='pesan')document.getElementById('cariPesan').value=nama;else document.getElementById('cariHome').value=nama;cariDiPeta(mana);}
+async function cariDiPeta(mana){let q=mana=='pesan'?document.getElementById('cariPesan').value:document.getElementById('cariHome').value;if(!q){alert('Ketik dulu nama kota / kampungnya bang');return;}let m=mana=='pesan'?map:mapHome;let out=document.getElementById(mana=='pesan'?'hasilPesan':'hasilHome');out.innerText='🔍 Mencari '+q+' di peta satelit...';try{let res=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q+', Flores, Nusa Tenggara Timur, Indonesia'));let data=await res.json();if(data.length>0){let lat=parseFloat(data[0].lat),lon=parseFloat(data[0].lon);m.setView([lat,lon],14);if(mana=='pesan'){marker.setLatLng([lat,lon]);document.getElementById('lokasiText').innerText='📍 Lokasi: '+q+' (hasil cari di peta satelit)';document.getElementById('tujuan').value=q;}out.innerText='✅ Ketemu: '+data[0].display_name.split(',').slice(0,3).join(',')+' - Geser pin ke titik pasnya ya';}else{out.innerText='❌ Tidak ketemu "'+q+'". Coba ketik nama lain, atau geser peta manual & tap peta.';}}catch(e){out.innerText='❌ Gagal cari, cek internet. Coba geser peta manual saja.';}}
+function kirimPesanan(){let l=document.getElementById('layanan').value;let t=document.getElementById('tujuan').value;let n=document.getElementById('nama').value||'Pelanggan';let lok=document.getElementById('lokasiText').innerText;let bayar=document.getElementById('bayar').value;if(!t){alert('Pilih dulu Rute 1 / Rute 2, atau cari kota lain di peta satelit');return;}let judul=l;let extra='';if(l=='Travel'){judul='Travel Rute '+ruteBesar+' - '+jenisTravel;extra='<br>🛣️ Rute '+ruteBesar+' • 🗓️ '+document.getElementById('jadwalTravel').value+' • 💺 '+document.getElementById('penumpang').value;}let kode='FG'+Math.floor(Math.random()*9000+1000);let html='<div class="item"><b>'+judul+' - ke '+t+'</b><p style="font-size:13px;margin:6px 0">'+lok+extra+'<br>💳 '+bayar+' • '+n+'</p><div class="track"><div class="trackDot">✓</div><div class="trackLine"></div><div class="trackDot">🔍</div><div class="trackLine"></div><div class="trackDot off">🛵</div></div><p><span class="badge2">🔍 Mencari Sopir...</span></p><p style="font-size:12px;margin-top:6px">Pesanan #'+kode+' | Nomor disembunyikan 🔒 | <a href="#" onclick="toggleChat()">Chat Admin 💬</a></p></div>';document.getElementById('listRiwayat').innerHTML=html+document.getElementById('listRiwayat').innerHTML;document.getElementById('modalSukses').style.display='flex';}
 function tutupModal(){document.getElementById('modalSukses').style.display='none';}
 function simpanAkun(){let n=document.getElementById('namaAkun').value;let l=document.getElementById('lokasiAkun').value;let hp=document.getElementById('hpAkun').value;if(hp.length>=4){document.getElementById('hpMask').innerText=hp.substring(0,4)+'-xxxx-xxxx';}document.getElementById('namaTampil').innerText=n||'Pallenk';document.getElementById('hasilAkun').innerText='Tersimpan: '+n+' - '+l+' | Nomor disembunyikan 🔒';alert('Akun tersimpan!');}
 function toggleChat(){let c=document.getElementById('chatBox');c.style.display=c.style.display=='flex'?'none':'flex';}
-function quickChat(t){addMsg(t,true);aiReply(t);}
-function sendChat(){let i=document.getElementById('chatInput');if(!i.value)return;let t=i.value;i.value='';addMsg(t,true);aiReply(t);}
+function quickChat(t){addMsg(t,true);adminReply(t);}
+function sendChat(){let i=document.getElementById('chatInput');if(!i.value)return;let t=i.value;i.value='';addMsg(t,true);adminReply(t);}
 function addMsg(t,me){let d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerText=t;document.getElementById('chatBody').appendChild(d);document.getElementById('chatBody').scrollTop=9999;}
-function aiReply(t){setTimeout(()=>{let r='Siap! Pilih titik jemput kamu di peta, pilih layanan, tap Pesan Sekarang. Nanti sopir terdekat langsung ambil. Nomor kamu aman, disembunyikan kok 🔒';if(t.toLowerCase().includes('harga'))r='Harga FloresGo: Ojek Rp 10-30rb, Travel Ruteng-Labuan Bajo Rp 130-150rb, Rental Rp 350rb/hari, Pickup mulai Rp 50rb. Mau pesan yang mana?';if(t.toLowerCase().includes('sopir'))r='Sopir kamu sedang menuju titik jemput di peta. Cek tracking di menu Riwayat ya. Chat saja di sini kalau ada kendala.';if(t.toLowerCase().includes('admin'))r='Admin online. Ceritakan kendala kamu, admin akan balas di sini. Nomor kamu tetap disembunyikan ya.';addMsg(r,false);},800);}
-document.getElementById('layanan').addEventListener('change',e=>{let v=e.target.value;if(v=='Ojek')document.getElementById('estimasi').innerText='Rp 10.000 - Rp 30.000';if(v=='Travel')document.getElementById('estimasi').innerText='Rp 130.000 - Rp 150.000';if(v=='Rental')document.getElementById('estimasi').innerText='Rp 350.000 / hari';if(v=='Pickup')document.getElementById('estimasi').innerText='Rp 50.000 - Rp 150.000';});
+function adminReply(t){setTimeout(()=>{let r='Siap bang! Saya Admin FloresGo Fjeramun. Mau Rute 1 atau Rute 2? Kalau kota lain, tinggal cari di peta satelit saja.';if(t.toLowerCase().includes('rute 1'))r='Rute 1 siap bang! Labuan Bajo - Lembor - Cangar - Ruteng - Borong - Aimere - Bajawa - Ende - Maumere - Larantuka. Mau naik dari kota mana?';if(t.toLowerCase().includes('rute 2'))r='Rute 2 siap bang! Labuan Bajo - Terang - Pacar - Golowelu. Mau naik dari mana bang?';if(t.toLowerCase().includes('cari')||t.toLowerCase().includes('kota lain'))r='Kota lain gampang bang, ketik saja nama kampung / kotanya di kotak "Cari di Peta Satelit", peta langsung geser ke situ, tinggal geser pin ke titik jemput.';if(t.toLowerCase().includes('sopir'))r='Sopir kamu sedang menuju titik jemput di peta. Cek tracking di menu Riwayat ya bang.';if(t.toLowerCase().includes('harga'))r='Untuk harga, chat saya langsung di sini ya bang, saya bantu hitung sesuai naik dari mana turun di mana.';addMsg(r,false);},800);}
 window.onload=()=>{initMaps();setTimeout(()=>{document.getElementById('splash').style.display='none';},1800);};
 </script>
 </body>
-  </html>
+                </html>
