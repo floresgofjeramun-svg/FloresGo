@@ -5,407 +5,191 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FloresGo - Transportasi Online Flores</title>
 <style>
-    * { box-sizing: border-box; }
-  body {
-    font-family: Arial, sans-serif;
-    background: #f2f2f2;
-    margin: 0;
-    padding: 0;
-    padding-bottom: 70px;
-  }
-
-  /* ===== BAGIAN ATAS - YANG SEMULA ===== */
-  .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 15px;
-    background: white;
-  }
-  .logo { font-size: 26px; font-weight: bold; }
-  .logo span { color: orange; }
-  .top small { display: block; font-size: 11px; color: #555; font-weight: normal; }
-  .icons { display: flex; gap: 8px; }
-  .icon {
-    width: 38px; height: 38px;
-    background: #fff3e0;
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 20px;
-    position: relative;
-  }
-  .badge {
-    position: absolute; top: -5px; right: -5px;
-    background: orange; color: white;
-    font-size: 11px; width: 18px; height: 18px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-  }
-
-  /* ===== HERO HIJAU ===== */
-  .hero {
-    background: #1a8a3a;
-    color: white;
-    margin: 12px;
-    border-radius: 16px;
-    padding: 18px;
-  }
-  .hero h2 { margin: 0; font-size: 23px; line-height: 1.3; }
-  .hero p { font-size: 13px; opacity: .9; }
-  .search {
-    background: white;
-    display: flex;
-    padding: 6px;
-    border-radius: 12px;
-    margin-top: 14px;
-  }
-  .search input {
-    flex: 1; border: none; outline: none;
-    padding: 10px; font-size: 14px;
-  }
-  .search button {
-    background: orange; color: white;
-    border: none; padding: 10px 18px;
-    border-radius: 10px; font-weight: bold;
-  }
-
-  /* ===== 3 KOTAK INFO ===== */
-  .info3 { display: flex; gap: 10px; margin: 12px; }
-  .info3 div {
-    flex: 1; background: white;
-    border-radius: 12px; padding: 12px;
-    text-align: center; font-size: 13px; font-weight: bold;
-  }
-  .info3 small { display: block; font-weight: normal; color: #555; }
-  .info3 .hijau { background: #1a8a3a; color: white; }
-  .info3 .hijau small { color: #e0e0e0; }
-
-  /* ===== LAYANAN KAMI ===== */
-  h3 { padding: 0 15px; margin: 10px 0; }
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 10px; padding: 0 12px;
-  }
-  .card {
-    background: white;
-    border-radius: 14px;
-    padding: 12px;
-    text-align: center;
-  }
-  .card .emo { font-size: 32px; }
-  .card b { font-size: 13px; }
-  .card button {
-    width: 100%; margin-top: 8px;
-    padding: 8px; border: none;
-    border-radius: 8px; font-weight: bold; color: white;
-  }
-  .hijau-bg { background: #1a8a3a; }
-  .orange-bg { background: orange; }
-
-  /* ===== TAMBAHAN: KOTAK TRAVEL ===== */
-  .box-travel {
-    background: white;
-    margin: 12px;
-    padding: 16px;
-    border-radius: 14px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    display: none;
-  }
-  .box-travel.aktif { display: block; }
-  .box-travel label { font-weight: bold; font-size: 14px; }
-  .box-travel select,
-  .box-travel input {
-    width: 100%;
-    padding: 13px;
-    margin-top: 6px;
-    border-radius: 10px;
-    border: 1px solid #ddd;
-    font-size: 16px;
-  }
-  .panah {
-    text-align: center;
-    font-size: 18px;
-    margin: 4px 0;
-    color: #1a8a3a;
-    font-weight: bold;
-  }
-  .rute {
-    margin-top: 12px;
-    display: none;
-    background: #f0f8ff;
-    padding: 12px;
-    border-radius: 10px;
-  }
-  .kursi {
-    background: #fff3cd;
-    padding: 12px;
-    border-radius: 10px;
-    margin-top: 12px;
-    text-align: center;
-    font-weight: bold;
-    font-size: 16px;
-    border: 1px solid #ffdf7e;
-  }
-  .kursi small {
-    display: block;
-    font-weight: normal;
-    font-size: 13px;
-    color: #555;
-    margin-top: 3px;
-  }
-  .btn {
-    width: 100%; padding: 14px;
-    margin-top: 14px;
-    background: #007bff; color: white;
-    border: none; border-radius: 10px;
-    font-size: 17px; font-weight: bold;
-  }
-  .btn-sopir {
-    width: 100%; padding: 13px;
-    margin-top: 10px;
-    background: #28a745; color: white;
-    border: none; border-radius: 10px;
-    font-size: 16px; font-weight: bold;
-  }
-  .sopir-box {
-    background: #e8f5e9;
-    padding: 14px;
-    border-radius: 12px;
-    margin-top: 12px;
-    display: none;
-  }
-
-  /* ===== BAWAH ===== */
-  .bottom {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    background: white;
-    display: flex; justify-content: space-around;
-    padding: 10px 0; border-top: 1px solid #ddd;
-  }
-  .bottom div { text-align: center; font-size: 12px; color: #888; }
-  .bottom .aktif { color: #1a8a3a; font-weight: bold; }
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f2f2f2;margin:0;padding-bottom:75px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:white;position:sticky;top:0;z-index:10}
+.logo{font-size:26px;font-weight:bold}.logo span{color:orange}
+.top small{display:block;font-size:11px;color:#555;font-weight:normal}
+.icons{display:flex;gap:8px;align-items:center}
+.icon{width:38px;height:38px;background:#fff3e0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative;cursor:pointer}
+.badge{position:absolute;top:-5px;right:-5px;background:orange;color:white;font-size:11px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.btn-daftar{background:#1a8a3a;color:white;border:none;padding:9px 14px;border-radius:20px;font-weight:bold;font-size:13px;cursor:pointer}
+.hero{background:#1a8a3a;color:white;margin:12px;border-radius:16px;padding:18px}
+.hero h2{margin:0;font-size:23px;line-height:1.3}.hero p{font-size:13px;opacity:.9}
+.search{background:white;display:flex;padding:6px;border-radius:12px;margin-top:14px}
+.search input{flex:1;border:none;outline:none;padding:10px;font-size:14px;min-width:0}
+.search button{background:orange;color:white;border:none;padding:10px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
+.info3{display:flex;gap:10px;margin:12px}
+.info3 div{flex:1;background:white;border-radius:12px;padding:12px;text-align:center;font-size:13px;font-weight:bold;cursor:pointer}
+.info3 small{display:block;font-weight:normal;color:#555}
+.info3 .hijau{background:#1a8a3a;color:white}.info3 .hijau small{color:#e0e0e0}
+h3{padding:0 15px;margin:14px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 12px}
+.card{background:white;border-radius:14px;padding:12px;text-align:center}
+.card .emo{font-size:32px}.card b{font-size:13px}
+.card button{width:100%;margin-top:6px;padding:8px;border:none;border-radius:8px;font-weight:bold;color:white;cursor:pointer}
+.hijau-bg{background:#1a8a3a}.orange-bg{background:orange}.biru-bg{background:#007bff}
+.box{background:white;margin:12px;padding:16px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.box label{font-weight:bold;font-size:14px}
+.box select,.box input,.box textarea{width:100%;padding:13px;margin-top:6px;border-radius:10px;border:1px solid #ddd;font-size:15px;font-family:Arial}
+.berangkat-turun{background:#f8f8f8;border:1px solid #ddd;border-radius:12px;padding:6px;margin-top:8px}
+.berangkat-turun label{font-size:13px;color:#555}
+.berangkat-turun select{margin-top:2px;background:white}
+.tombol-tengah{text-align:center;margin:2px 0 -2px 0}
+.tombol-tengah button{background:#1a8a3a;color:white;border:none;width:36px;height:36px;border-radius:50%;font-size:18px;font-weight:bold;cursor:pointer}
+.rute{margin-top:12px;display:none;background:#f0f8ff;padding:12px;border-radius:10px}
+.kursi{background:#fff3cd;padding:12px;border-radius:10px;margin-top:12px;text-align:center;font-weight:bold;font-size:16px;border:1px solid #ffdf7e}
+.kursi small{display:block;font-weight:normal;font-size:13px;color:#555;margin-top:3px}
+.btn{width:100%;padding:14px;margin-top:14px;background:#007bff;color:white;border:none;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
+.btn-sopir{width:100%;padding:13px;margin-top:10px;background:#28a745;color:white;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+.sopir-box{background:#e8f5e9;padding:14px;border-radius:12px;margin-top:12px;display:none}
+.promo{background:white;margin:12px;padding:16px;border-radius:14px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.promo b{font-size:15px}.promo p{font-size:13px;color:#555;margin:4px 0 0}
+.promo .kupon{background:#fff3e0;color:orange;font-weight:bold;padding:10px;border-radius:10px;font-size:20px}
+.riwayat{display:flex;gap:12px;background:white;margin:0 12px 10px;padding:12px;border-radius:12px;align-items:center;cursor:pointer}
+.riwayat .ic{font-size:28px}.riwayat b{font-size:14px}.riwayat small{color:#555;font-size:12px}.status{margin-left:auto;font-size:12px;font-weight:bold;padding:6px 10px;border-radius:20px;white-space:nowrap}
+.selesai{background:#e8f5e9;color:#1a8a3a}.jalan{background:#fff3cd;color:#b77900}
+.profil-card{background:white;margin:12px;padding:18px;border-radius:14px;text-align:center}
+.profil-card .ava{font-size:55px}.profil-card h2{margin:6px 0 2px}.profil-card p{color:#555;font-size:13px;margin:0}
+.menu-list{background:white;margin:12px;border-radius:14px;overflow:hidden}
+.menu-list div{padding:14px 16px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;font-size:14px;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #ddd;z-index:20}
+.bottom div{text-align:center;font-size:12px;color:#888;cursor:pointer}
+.bottom .aktif{color:#1a8a3a;font-weight:bold}
+.halaman{display:none}.halaman.aktif{display:block}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:50}
+.popup.aktif{display:flex}
+.popup-box{background:white;width:100%;border-radius:20px 20px 0 0;padding:20px;padding-bottom:30px;max-height:85vh;overflow:auto}
+.popup-box input,.popup-box select,.popup-box textarea{width:100%;padding:13px;margin-top:8px;border-radius:10px;border:1px solid #ddd;font-size:15px}
+.popup-box button{width:100%;padding:14px;margin-top:14px;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.tab{display:flex;gap:6px;margin-bottom:12px}.tab button{flex:1;padding:9px;border:none;border-radius:10px;font-weight:bold;background:#f2f2f2;cursor:pointer;font-size:13px}.tab button.on{background:#1a8a3a;color:white}
+.privasi-teks{font-size:13px;line-height:1.7;color:#333;background:#f9f9f9;padding:12px;border-radius:10px}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;font-size:14px}
+.switch input{width:40px;height:22px}
 </style>
 </head>
 <body>
+<div class="top"><div class="logo">Flores<span>Go</span><small>Transportasi Online Pertama Se-daratan Flores</small></div><div class="icons"><div class="icon" onclick="bukaNotif()">🔔<span class="badge" id="badgeNotif">2</span></div><button class="btn-daftar" onclick="bukaDaftar()">Daftar</button><div class="icon" onclick="pindah('profil')">👤</div></div></div>
 
-<!-- ATAS -->
-<div class="top">
-  <div class="logo">Flores<span>Go</span>
-    <small>Transportasi Online Pertama Se-daratan Flores</small>
-  </div>
-  <div class="icons">
-    <div class="icon">🔔<span class="badge">2</span></div>
-    <div class="icon">👤</div>
-  </div>
-</div>
+<div id="page-beranda" class="halaman aktif">
+<div class="hero"><h2>Butuh Ojek / Travel /<br>Rental di Flores?</h2><p>Pesan cepat, harga jelas, sopir lokal terpercaya.</p><div class="search"><input id="cariInput" placeholder="🔍 Cari tujuan... contoh: Ruteng ke Labuan Bajo"><button onclick="cariTujuan()">Cari</button></div><div style="display:flex;gap:8px;margin-top:12px;"><button onclick="bukaDaftar()" style="flex:1;padding:11px;border:none;border-radius:10px;background:white;color:#1a8a3a;font-weight:bold;cursor:pointer;">Daftar Penumpang</button><button onclick="bukaDaftarOjek()" style="flex:1;padding:11px;border:none;border-radius:10px;background:orange;color:white;font-weight:bold;cursor:pointer;">🏍️ Daftar Ojek</button></div></div>
+<div class="info3"><div onclick="bukaPembayaran()">💳 Pembayaran<small>Cash & Transfer</small></div><div class="hijau" onclick="bukaLokasi()">📍 Lokasi<small>Ruteng, Manggarai</small></div><div onclick="bukaRating()">⭐ Rating<small>4.9 - 2.300+ ulasan</small></div></div>
 
-<!-- HERO -->
-<div class="hero">
-  <h2>Butuh Ojek / Travel /<br>Rental di Flores?</h2>
-  <p>Pesan cepat, harga jelas, sopir lokal terpercaya.</p>
-  <div class="search">
-    <input placeholder="🔍 Cari tujuan... contoh: Ruteng ke Labuan Bajo">
-    <button onclick="alert('Cari tujuan')">Cari</button>
-  </div>
-</div>
-
-<!-- 3 INFO -->
-<div class="info3">
-  <div>💳 Pembayaran<small>Cash & Transfer</small></div>
-  <div class="hijau">📍 Lokasi<small>Ruteng, Manggarai</small></div>
-  <div>⭐ Rating<small>4.9 - 2.300+ ulasan</small></div>
-</div>
-
-<!-- LAYANAN KAMI -->
 <h3>Layanan Kami</h3>
 <div class="grid">
-  <div class="card">
-    <div class="emo">🏍️</div><b>Ojek</b>
-    <button class="hijau-bg" onclick="alert('Ojek dipilih')">Pilih</button>
-  </div>
-  <div class="card">
-    <div class="emo">📦</div><b>Pickup</b>
-    <button class="orange-bg" onclick="alert('Pickup dipilih')">Pilih</button>
-  </div>
-  <div class="card">
-    <div class="emo">🚗</div><b>Travel</b>
-    <button class="hijau-bg" onclick="bukaTravel()">Pilih</button>
-  </div>
-  <div class="card">
-    <div class="emo">🚚</div><b>Dump Truck</b>
-    <button class="orange-bg" onclick="alert('Dump Truck dipilih')">Pilih</button>
-  </div>
-  <div class="card">
-    <div class="emo">🚌</div><b>Bemo</b>
-    <button class="hijau-bg" onclick="alert('Bemo dipilih')">Pilih</button>
-  </div>
-  <div class="card">
-    <div class="emo">🔑</div><b>Rental</b>
-    <button class="orange-bg" onclick="alert('Rental dipilih')">Pilih</button>
-  </div>
+<div class="card"><div class="emo">🏍️</div><b>Ojek</b><button class="hijau-bg" onclick="pesanLayanan('Ojek','Rp 10.000 - Rp 50.000')">Pesan Ojek</button><button class="orange-bg" onclick="bukaDaftarOjek()">Daftar Ojek</button></div>
+<div class="card"><div class="emo">📦</div><b>Pickup</b><button class="orange-bg" onclick="pesanLayanan('Pickup','Rp 50.000 - Rp 200.000')">Pilih</button></div>
+<div class="card"><div class="emo">🚗</div><b>Travel</b><button class="hijau-bg" onclick="bukaTravel()">Pilih</button></div>
+<div class="card"><div class="emo">🚚</div><b>Dump Truck</b><button class="orange-bg" onclick="pesanLayanan('Dump Truck','Rp 300.000 - Rp 1.000.000')">Pilih</button></div>
+<div class="card"><div class="emo">🚌</div><b>Bemo</b><button class="hijau-bg" onclick="pesanLayanan('Bemo','Rp 10.000 - Rp 30.000')">Pilih</button></div>
+<div class="card"><div class="emo">🔑</div><b>Rental</b><button class="orange-bg" onclick="pesanLayanan('Rental','Rp 250.000 / hari')">Pilih</button></div>
 </div>
 
-<!-- TRAVEL - TAMBAHAN BARU -->
-<div id="travelBox" class="box-travel">
-  <h3 style="padding:0;margin:0 0 12px;">🚌 Travel Labuan Bajo - Larantuka PP</h3>
-
-  <label>Berangkat Dari:</label>
-  <select id="dari" onchange="updateRute()">
-    <option value="">-- Pilih Kota Berangkat --</option>
-    <option value="0">Labuan Bajo</option>
-    <option value="1">Lembor</option>
-    <option value="2">Cancar</option>
-    <option value="3">Ruteng</option>
-    <option value="4">Borong</option>
-    <option value="5">Aimere</option>
-    <option value="6">Bajawa</option>
-    <option value="7">Ende</option>
-    <option value="8">Maumere</option>
-    <option value="9">Larantuka</option>
-  </select>
-
-  <div class="panah">↓</div>
-
-  <label>Turun Di:</label>
-  <select id="ke" onchange="updateRute()">
-    <option value="">-- Pilih Kota Tujuan --</option>
-    <option value="0">Labuan Bajo</option>
-    <option value="1">Lembor</option>
-    <option value="2">Cancar</option>
-    <option value="3">Ruteng</option>
-    <option value="4">Borong</option>
-    <option value="5">Aimere</option>
-    <option value="6">Bajawa</option>
-    <option value="7">Ende</option>
-    <option value="8">Maumere</option>
-    <option value="9">Larantuka</option>
-  </select>
-
-  <div id="hasilRute" class="rute">
-    <b>Rute Perjalanan:</b>
-    <div id="listRute" style="margin-top:8px;line-height:1.8;font-size:15px;"></div>
-  </div>
-
-  <div class="kursi">
-    🪑 <span id="teksSisaPenumpang">Sisa Kursi: 8 Kursi Kosong</span>
-    <small>
-      Total: <span id="totalKursiTxt">10</span> Kursi |
-      Terisi: <span id="terisiTxt">2</span> |
-      Kosong: <span id="kosongTxt">8</span>
-    </small>
-  </div>
-
-  <div style="margin-top:12px;">
-    <label>Tanggal Berangkat:</label>
-    <input type="date" id="tanggal">
-  </div>
-
-  <div style="margin-top:12px;">
-    <label>Jumlah Penumpang:</label>
-    <select id="penumpang">
-      <option>1 Orang</option>
-      <option>2 Orang</option>
-      <option>3 Orang</option>
-      <option>4 Orang</option>
-    </select>
-  </div>
-
-  <button class="btn" onclick="cariTiket()">Cari Tiket</button>
-
-  <button class="btn-sopir" onclick="bukaSopir()">
-    🚗 Tombol Sopir - Sisa Kursi: <span id="teksSisaSopir">8 Kosong</span>
-  </button>
-
-  <div id="panelSopir" class="sopir-box">
-    <b>Panel Sopir</b>
-    <label style="margin-top:10px;display:block;">Total Kursi Mobil:</label>
-    <input type="number" id="inputTotal" value="10">
-    <label style="margin-top:10px;display:block;">Kursi Terisi:</label>
-    <input type="number" id="inputTerisi" value="2">
-    <button onclick="updateKursi()" style="width:100%;padding:12px;margin-top:12px;background:#28a745;color:white;border:none;border-radius:10px;font-weight:bold;">Update Sisa Kursi</button>
-    <div style="margin-top:10px;text-align:center;font-weight:bold;" id="hasilSopir">Sisa: 8 Kursi Kosong</div>
-  </div>
+<!-- BOX DAFTAR OJEK KHUSUS -->
+<div class="box" style="background:#fff3e0;border:1px solid #ffdf7e;">
+<h3 style="padding:0;margin:0;">🏍️ Mau Jadi Sopir Ojek FloresGo?</h3>
+<p style="font-size:13px;line-height:1.6;margin:8px 0;">Daftar gratis. Dapat penumpang di Ruteng, Cancar, Lembor, Borong, dll. Penghasilan langsung ke Anda.</p>
+<button onclick="bukaDaftarOjek()" style="width:100%;padding:13px;background:#1a8a3a;color:white;border:none;border-radius:10px;font-weight:bold;cursor:pointer;">🏍️ Daftar Ojek Sekarang</button>
+<button onclick="pesanLayanan('Ojek','Rp 10.000 - Rp 50.000')" style="width:100%;padding:13px;background:orange;color:white;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:8px;">Pesan Ojek</button>
 </div>
 
-<!-- BAWAH -->
-<div class="bottom">
-  <div class="aktif">🏠<br>Beranda</div>
-  <div>🧾<br>Pesanan</div>
-  <div>👤<br>Profil</div>
+<div id="travelBox" class="box" style="display:none;">
+<h3 style="padding:0;margin:0 0 8px;">🚌 Travel Labuan Bajo - Larantuka PP</h3>
+<div class="berangkat-turun">
+<label>Berangkat Dari:</label>
+<select id="dari" onchange="updateRute()"><option value="">-- Pilih Kota Berangkat --</option><option value="0">Labuan Bajo</option><option value="1">Lembor</option><option value="2">Cancar</option><option value="3">Ruteng</option><option value="4">Borong</option><option value="5">Aimere</option><option value="6">Bajawa</option><option value="7">Ende</option><option value="8">Maumere</option><option value="9">Larantuka</option></select>
+<div class="tombol-tengah"><button onclick="tukarKota()">⇅</button></div>
+<label>Turun Di:</label>
+<select id="ke" onchange="updateRute()"><option value="">-- Pilih Kota Tujuan --</option><option value="0">Labuan Bajo</option><option value="1">Lembor</option><option value="2">Cancar</option><option value="3">Ruteng</option><option value="4">Borong</option><option value="5">Aimere</option><option value="6">Bajawa</option><option value="7">Ende</option><option value="8">Maumere</option><option value="9">Larantuka</option></select>
 </div>
+<div id="hasilRute" class="rute"><b>Rute Perjalanan:</b><div id="listRute" style="margin-top:8px;line-height:1.8;font-size:15px;"></div></div>
+<div class="kursi">🪑 <span id="teksSisaPenumpang">Sisa Kursi: 8 Kursi Kosong</span><small>Total: <span id="totalKursiTxt">10</span> Kursi | Terisi: <span id="terisiTxt">2</span> | Kosong: <span id="kosongTxt">8</span></small></div>
+<div style="margin-top:12px;"><label>Tanggal Berangkat:</label><input type="date" id="tanggal"></div>
+<div style="margin-top:12px;"><label>Jumlah Penumpang:</label><select id="penumpang"><option>1 Orang</option><option>2 Orang</option><option>3 Orang</option><option>4 Orang</option></select></div>
+<button class="btn" onclick="cariTiket()">Cari Tiket</button>
+<button class="btn-sopir" onclick="bukaSopir()">🚗 Tombol Sopir - Sisa Kursi: <span id="teksSisaSopir">8 Kosong</span></button>
+<div id="panelSopir" class="sopir-box"><b>Panel Sopir</b><label style="margin-top:10px;display:block;">Total Kursi Mobil:</label><input type="number" id="inputTotal" value="10"><label style="margin-top:10px;display:block;">Kursi Terisi:</label><input type="number" id="inputTerisi" value="2"><button onclick="updateKursi()" style="width:100%;padding:12px;margin-top:12px;background:#28a745;color:white;border:none;border-radius:10px;font-weight:bold;">Update Sisa Kursi</button><div style="margin-top:10px;text-align:center;font-weight:bold;" id="hasilSopir">Sisa: 8 Kursi Kosong</div></div>
+</div>
+
+<h3>Riwayat Terakhir</h3>
+<div class="riwayat" onclick="lihatRiwayat('Ruteng → Cancar','Ojek')"><div class="ic">🏍️</div><div><b>Ruteng → Cancar</b><br><small>Ojek • 15 Menit • Rp 25.000</small></div><span class="status selesai">Selesai</span></div>
+<div class="riwayat" onclick="lihatRiwayat('Ruteng → Labuan Bajo','Travel')"><div class="ic">🚗</div><div><b>Ruteng → Labuan Bajo</b><br><small>Travel • Besok • Rp 150.000</small></div><span class="status jalan">Berjalan</span></div>
+<h3>Sopir Ojek Terdekat</h3>
+<div class="riwayat" onclick="hubungiSopir('Yohanes')"><div class="ic">🏍️</div><div><b>Yohanes - Ojek Honda</b><br><small>⭐ 4.8 • Cancar • 5 Menit</small></div><span class="status selesai">Online</span></div>
+<div class="riwayat" onclick="hubungiSopir('Paulus')"><div class="ic">👨‍✈️</div><div><b>Paulus - Avanza</b><br><small>⭐ 4.9 • Ruteng • 2 Menit</small></div><span class="status selesai">Online</span></div>
+<h3>Bantuan</h3>
+<div class="promo" onclick="bukaBantuan()"><div class="kupon">💬</div><div><b>Butuh Bantuan?</b><p>Tap untuk chat Admin FloresGo</p></div></div>
+<div class="promo" onclick="bukaPrivasi()"><div class="kupon">🔒</div><div><b>Privasi & Keamanan</b><p>Tap untuk baca Kebijakan Privasi</p></div></div>
+</div>
+
+<div id="page-pesanan" class="halaman">
+<h3>Pesanan Saya</h3>
+<div class="riwayat" onclick="lihatRiwayat('Ruteng → Labuan Bajo','Travel')"><div class="ic">🚗</div><div><b>Ruteng → Labuan Bajo</b><br><small>Travel • Besok 08:00 • 1 Orang</small></div><span class="status jalan">Berjalan</span></div>
+<div class="riwayat" onclick="lihatRiwayat('Ruteng → Cancar','Ojek')"><div class="ic">🏍️</div><div><b>Ruteng → Cancar</b><br><small>Ojek • Selesai</small></div><span class="status selesai">Selesai</span></div>
+<div class="box"><b>Detail Pesanan Aktif</b><p style="font-size:14px;line-height:1.7;margin:10px 0 0;">Sopir: Paulus<br>Mobil: Avanza Putih - EB 1234<br>Penjemputan: Ruteng<br>Tujuan: Labuan Bajo<br>Sisa Kursi: 8 Kosong</p><button class="btn" onclick="hubungiSopir('Paulus')">Hubungi Sopir</button><button class="btn" style="background:#ff4444;" onclick="batalkanPesanan()">Batalkan Pesanan</button></div>
+</div>
+
+<div id="page-profil" class="halaman">
+<div class="profil-card"><div class="ava">👤</div><h2 id="namaProfil">Falensius Jeramun</h2><p id="descProfil">Ruteng, Manggarai • Penumpang</p><button onclick="bukaDaftar()" style="margin-top:12px;padding:10px 20px;background:#1a8a3a;color:white;border:none;border-radius:10px;font-weight:bold;cursor:pointer;">Edit Profil / Daftar</button><button onclick="bukaDaftarOjek()" style="margin-top:8px;padding:10px 20px;background:orange;color:white;border:none;border-radius:10px;font-weight:bold;cursor:pointer;">🏍️ Daftar Jadi Sopir Ojek</button></div>
+<div class="menu-list">
+<div onclick="pindah('pesanan')"><span>📋 Riwayat Pesanan</span><span>›</span></div>
+<div onclick="bukaPembayaran()"><span>💳 Metode Pembayaran</span><span>›</span></div>
+<div onclick="bukaAlamat()"><span>📍 Alamat Saya</span><span>›</span></div>
+<div onclick="bukaRating()"><span>⭐ Beri Rating Sopir</span><span>›</span></div>
+<div onclick="bukaBantuan()"><span>❓ Bantuan</span><span>›</span></div>
+<div onclick="bukaPengaturan()"><span>⚙️ Pengaturan</span><span>›</span></div>
+<div onclick="bukaPrivasi()"><span>🔒 Privasi & Keamanan</span><span>›</span></div>
+<div onclick="bukaSyarat()"><span>📄 Syarat & Ketentuan</span><span>›</span></div>
+<div onclick="keluar()"><span>🚪 Keluar</span><span>›</span></div>
+</div>
+</div>
+
+<div class="bottom"><div id="nav-beranda" class="aktif" onclick="pindah('beranda')">🏠<br>Beranda</div><div id="nav-pesanan" onclick="pindah('pesanan')">🧾<br>Pesanan</div><div id="nav-profil" onclick="pindah('profil')">👤<br>Profil</div></div>
+
+<!-- POPUP DAFTAR - ADA OJEK -->
+<div id="popupDaftar" class="popup" onclick="if(event.target==this)tutupPopup('popupDaftar')"><div class="popup-box"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="padding:0;margin:0;" id="judulDaftar">Daftar FloresGo</h3><span onclick="tutupPopup('popupDaftar')" style="font-size:22px;cursor:pointer;">✕</span></div><div class="tab"><button id="tabPenumpang" class="on" onclick="pilihTab('penumpang')">Penumpang</button><button id="tabOjek" onclick="pilihTab('ojek')">🏍️ Ojek</button><button id="tabSopir" onclick="pilihTab('sopir')">Sopir Mobil</button></div><input id="namaDaftar" placeholder="Nama Lengkap"><input id="hpDaftar" placeholder="Nomor HP / WhatsApp - contoh: 0812..."><input id="alamatDaftar" placeholder="Alamat - contoh: Ruteng, Manggarai"><div id="formOjek" style="display:none;"><input id="motorDaftar" placeholder="Jenis Motor - contoh: Honda Beat / Yamaha NMax"><input id="platMotor" placeholder="Plat Nomor Motor - contoh: EB 1234 XY"><input id="simDaftar" placeholder="Nomor SIM C - contoh: 123456789"><select id="wilayahOjek"><option value="">-- Wilayah Ojek Anda --</option><option>Ruteng</option><option>Cancar</option><option>Lembor</option><option>Borong</option><option>Labuan Bajo</option><option>Bajawa</option><option>Ende</option><option>Maumere</option><option>Larantuka</option></select></div><div id="formSopir" style="display:none;"><input id="kendaraanDaftar" placeholder="Jenis Kendaraan - Mobil / Pickup / Travel"><input id="platDaftar" placeholder="Plat Nomor - contoh: EB 1234 XY"></div><label style="font-size:12px;color:#555;display:block;margin-top:10px;"><input type="checkbox" id="setujuPrivasi" style="width:auto;"> Saya setuju dengan <span style="color:#1a8a3a;text-decoration:underline;" onclick="bukaPrivasi()">Kebijakan Privasi</span> FloresGo</label><button onclick="simpanDaftar()" style="background:#1a8a3a;color:white;">Daftar Sekarang</button><button onclick="tutupPopup('popupDaftar')" style="background:#f2f2f2;">Batal</button></div></div>
+
+<div id="popupPesan" class="popup" onclick="if(event.target==this)tutupPopup('popupPesan')"><div class="popup-box"><div style="display:flex;justify-content:space-between;"><h3 style="padding:0;margin:0;" id="judulPesan">Pesan Ojek</h3><span onclick="tutupPopup('popupPesan')" style="font-size:22px;cursor:pointer;">✕</span></div><p id="hargaPesan" style="color:#1a8a3a;font-weight:bold;"></p><input id="dariPesan" placeholder="Dari mana? - contoh: Ruteng"><input id="kePesan" placeholder="Mau ke mana? - contoh: Cancar"><input id="namaPesan" placeholder="Nama Anda"><input id="hpPesan" placeholder="Nomor HP / WA"><textarea id="catatanPesan" placeholder="Catatan untuk sopir (opsional)"></textarea><button onclick="kirimPesanan()" style="background:#1a8a3a;color:white;">Pesan Sekarang</button><button onclick="tutupPopup('popupPesan')" style="background:#f2f2f2;">Batal</button></div></div>
+<div id="popupUmum" class="popup" onclick="if(event.target==this)tutupPopup('popupUmum')"><div class="popup-box"><div style="display:flex;justify-content:space-between;"><h3 style="padding:0;margin:0;" id="judulUmum">Info</h3><span onclick="tutupPopup('popupUmum')" style="font-size:22px;cursor:pointer;">✕</span></div><div id="isiUmum" style="margin-top:12px;font-size:14px;line-height:1.7;"></div><button onclick="tutupPopup('popupUmum')" style="background:#1a8a3a;color:white;">Tutup</button></div></div>
+<div id="popupPrivasi" class="popup" onclick="if(event.target==this)tutupPopup('popupPrivasi')"><div class="popup-box"><div style="display:flex;justify-content:space-between;"><h3 style="padding:0;margin:0;">🔒 Privasi & Keamanan FloresGo</h3><span onclick="tutupPopup('popupPrivasi')" style="font-size:22px;cursor:pointer;">✕</span></div><div class="privasi-teks"><b>1. Data yang Kami Kumpulkan</b><br>Nama, Nomor HP / WhatsApp, Alamat, Lokasi perjalanan, Riwayat pesanan. Kami TIDAK mengambil password HP, foto KTP, atau rekening bank.<br><br><b>2. Untuk Apa Data Dipakai?</b><br>Hanya untuk mencarikan sopir terdekat, menghubungi penumpang & sopir, keamanan perjalanan.<br><br><b>3. Data TIDAK Dijual</b><br>FloresGo TIDAK menjual data Anda. Nomor HP hanya dilihat sopir yang menerima pesanan Anda.<br><br><b>4. Hapus Data</b><br>Bisa minta hapus lewat Bantuan > Chat Admin. Dihapus dalam 7 hari.<br><br><b>5. Keamanan</b><br>Jangan bagikan OTP / PIN ke siapapun, termasuk yang mengaku Admin. Admin asli TIDAK pernah minta OTP.<br><br>FloresGo - Ruteng, Manggarai, Flores, NTT.</div><div class="switch"><span>📍 Izinkan Lokasi</span><input type="checkbox" checked></div><div class="switch"><span>🔔 Notifikasi Pesanan</span><input type="checkbox" checked></div><div class="switch"><span>👁️ Sembunyikan Nomor HP</span><input type="checkbox" checked></div><button onclick="setujuPrivasi()" style="background:#1a8a3a;color:white;">Saya Mengerti & Setuju</button><button onclick="tutupPopup('popupPrivasi')" style="background:#f2f2f2;">Tutup</button></div></div>
+<div id="popupPengaturan" class="popup" onclick="if(event.target==this)tutupPopup('popupPengaturan')"><div class="popup-box"><div style="display:flex;justify-content:space-between;"><h3 style="padding:0;margin:0;">⚙️ Pengaturan</h3><span onclick="tutupPopup('popupPengaturan')" style="font-size:22px;cursor:pointer;">✕</span></div><div class="switch"><span>🔔 Notifikasi</span><input type="checkbox" checked></div><div class="switch"><span>📍 Lokasi</span><input type="checkbox" checked></div><div class="switch"><span>🌙 Mode Gelap</span><input type="checkbox"></div><div class="switch"><span>🔒 Privasi - Sembunyikan HP</span><input type="checkbox" checked></div><button onclick="bukaPrivasi()" style="background:#f2f2f2;">🔒 Buka Kebijakan Privasi</button><button onclick="hapusData()" style="background:#ff4444;color:white;">Hapus Data Saya</button><button onclick="tutupPopup('popupPengaturan')" style="background:#1a8a3a;color:white;">Simpan</button></div></div>
 
 <script>
-  var kotaList = ["Labuan Bajo","Lembor","Cancar","Ruteng","Borong","Aimere","Bajawa","Ende","Maumere","Larantuka"];
-  var totalKursi = 10;
-  var kursiTerisi = 2;
-
-  function bukaTravel(){
-    var b = document.getElementById("travelBox");
-    b.classList.add("aktif");
-    b.scrollIntoView({behavior:"smooth"});
-  }
-
-  function updateRute(){
-    var dari = document.getElementById("dari").value;
-    var ke = document.getElementById("ke").value;
-    var hasil = document.getElementById("hasilRute");
-    var list = document.getElementById("listRute");
-    if(dari === "" || ke === ""){ hasil.style.display="none"; return; }
-    dari = parseInt(dari); ke = parseInt(ke);
-    if(dari === ke){
-      hasil.style.display="block";
-      list.innerHTML="⚠️ Kota berangkat dan tujuan tidak boleh sama.";
-      return;
-    }
-    var rute = [];
-    if(dari < ke){ for(var i=dari;i<=ke;i++){ rute.push(kotaList[i]); } }
-    else { for(var i=dari;i>=ke;i--){ rute.push(kotaList[i]); } }
-    var html = "";
-    for(var j=0;j<rute.length;j++){
-      if(j==0) html += "🟢 <b>"+rute[j]+"</b> (Berangkat)<br>";
-      else if(j==rute.length-1) html += "🔴 <b>"+rute[j]+"</b> (Turun)<br>";
-      else html += "➡️ "+rute[j]+"<br>";
-    }
-    hasil.style.display="block";
-    list.innerHTML = html;
-  }
-
-  function updateTampilanKursi(){
-    var sisa = totalKursi - kursiTerisi;
-    if(sisa < 0) sisa = 0;
-    document.getElementById("teksSisaPenumpang").innerText = "Sisa Kursi: " + sisa + " Kursi Kosong";
-    document.getElementById("teksSisaSopir").innerText = sisa + " Kosong";
-    document.getElementById("totalKursiTxt").innerText = totalKursi;
-    document.getElementById("terisiTxt").innerText = kursiTerisi;
-    document.getElementById("kosongTxt").innerText = sisa;
-    document.getElementById("hasilSopir").innerText = "Sisa: " + sisa + " Kursi Kosong";
-  }
-
-  function bukaSopir(){
-    var p = document.getElementById("panelSopir");
-    p.style.display = (p.style.display==="none" || p.style.display==="") ? "block" : "none";
-  }
-
-  function updateKursi(){
-    totalKursi = parseInt(document.getElementById("inputTotal").value);
-    kursiTerisi = parseInt(document.getElementById("inputTerisi").value);
-    updateTampilanKursi();
-    alert("Sisa kursi berhasil di-update: " + (totalKursi - kursiTerisi) + " Kosong");
-  }
-
-  function cariTiket(){
-    var dari = document.getElementById("dari").value;
-    var ke = document.getElementById("ke").value;
-    var tgl = document.getElementById("tanggal").value;
-    var pnp = document.getElementById("penumpang").value;
-    if(dari === "" || ke === ""){ alert("Pilih kota berangkat dan tujuan dulu bang!"); return; }
-    if(tgl === ""){ alert("Pilih tanggal dulu bang!"); return; }
-    var sisa = totalKursi - kursiTerisi;
-    alert("Mencari tiket:\n" + kotaList[dari] + " -> " + kotaList[ke] + "\nTanggal: " + tgl + "\nPenumpang: " + pnp + "\nSisa Kursi: " + sisa + " Kosong");
-  }
-
-  updateTampilanKursi();
+var kotaList=["Labuan Bajo","Lembor","Cancar","Ruteng","Borong","Aimere","Bajawa","Ende","Maumere","Larantuka"];
+var totalKursi=10; var kursiTerisi=2; var layananAktif="Ojek"; var tabAktif="penumpang";
+function pindah(nama){document.querySelectorAll('.halaman').forEach(e=>e.classList.remove('aktif'));document.querySelectorAll('.bottom div').forEach(e=>e.classList.remove('aktif'));document.getElementById('page-'+nama).classList.add('aktif');document.getElementById('nav-'+nama).classList.add('aktif');window.scrollTo({top:0,behavior:'smooth'});}
+function tutupPopup(id){document.getElementById(id).classList.remove('aktif');}
+function bukaPopupUmum(judul,isi){document.getElementById('judulUmum').innerText=judul;document.getElementById('isiUmum').innerHTML=isi;document.getElementById('popupUmum').classList.add('aktif');}
+function bukaNotif(){document.getElementById('badgeNotif').style.display='none';bukaPopupUmum('🔔 Notifikasi','<b>• Sopir Ojek Yohanes</b> dekat dengan Anda di Cancar.<br><br><b>• Info:</b> Travel Ruteng - Labuan Bajo berangkat jam 08:00. Sisa kursi 8 kosong.');}
+function bukaPembayaran(){bukaPopupUmum('💳 Metode Pembayaran','<b>1. Cash</b> - Bayar langsung ke sopir.<br><b>2. Transfer Bank</b> - Transfer ke rekening FloresGo.<br><b>3. QRIS</b> - Scan di motor / mobil sopir.');}
+function bukaLokasi(){bukaPopupUmum('📍 Lokasi Anda','Lokasi Anda: <b>Ruteng, Manggarai, Flores, NTT.</b><br><br>Sopir Ojek terdekat: Yohanes (5 Menit), Paulus (2 Menit).');}
+function bukaRating(){bukaPopupUmum('⭐ Beri Rating Sopir','Sopir: <b>Yohanes - Ojek Honda</b><br><br><div style="font-size:30px;text-align:center;">⭐⭐⭐⭐⭐</div><button onclick="alert(\'Terima kasih sudah rating Yohanes ⭐5\');tutupPopup(\'popupUmum\')" style="padding:10px;width:100%;border:none;border-radius:8px;background:orange;color:white;font-weight:bold;">Kirim Rating ⭐5</button>');}
+function bukaAlamat(){bukaPopupUmum('📍 Alamat Saya','<b>Alamat Utama:</b> Ruteng, Manggarai<br><b>Alamat 2:</b> Cancar');}
+function bukaBantuan(){bukaPopupUmum('❓ Bantuan FloresGo','Admin FloresGo siap bantu.<br><br><b>Jam:</b> 07:00 - 21:00 WITA<br><br><button onclick="alert(\'Membuka WhatsApp Admin...\')" style="padding:12px;width:100%;border:none;border-radius:8px;background:#25D366;color:white;font-weight:bold;">💬 Chat WhatsApp Admin</button>');}
+function bukaPrivasi(){document.getElementById('popupPrivasi').classList.add('aktif');}
+function setujuPrivasi(){document.getElementById('setujuPrivasi').checked=true;alert('Terima kasih! Anda setuju dengan Kebijakan Privasi FloresGo.');tutupPopup('popupPrivasi');}
+function bukaSyarat(){bukaPopupUmum('📄 Syarat & Ketentuan','1. Penumpang wajib bayar sesuai harga yang disepakati.<br>2. Sopir Ojek wajib pakai helm untuk penumpang.<br>3. Sopir wajib antar sampai tujuan dengan aman.<br>4. Semua data dilindungi sesuai Kebijakan Privasi.');}
+function bukaPengaturan(){document.getElementById('popupPengaturan').classList.add('aktif');}
+function hapusData(){if(confirm('Yakin hapus semua data Anda di FloresGo?')){alert('Permintaan hapus data terkirim. Admin akan hapus dalam 7 hari.');tutupPopup('popupPengaturan');}}
+function keluar(){if(confirm('Yakin mau keluar dari FloresGo?')){alert('Anda sudah keluar. Sampai jumpa lagi di FloresGo!');pindah('beranda');}}
+function pesanLayanan(nama,harga){layananAktif=nama;document.getElementById('judulPesan').innerText='Pesan '+nama;document.getElementById('hargaPesan').innerText='Perkiraan Harga: '+harga;document.getElementById('popupPesan').classList.add('aktif');}
+function kirimPesanan(){var dari=document.getElementById('dariPesan').value;var ke=document.getElementById('kePesan').value;var nama=document.getElementById('namaPesan').value;var hp=document.getElementById('hpPesan').value;if(!dari||!ke||!nama||!hp){alert('Isi Dari, Ke, Nama, HP dulu bang!');return;}alert('Pesanan '+layananAktif+' berhasil!\n'+dari+' → '+ke+'\nNama: '+nama+'\nSopir Ojek terdekat sedang dicarikan...');tutupPopup('popupPesan');pindah('pesanan');}
+function cariTujuan(){var v=document.getElementById('cariInput').value;if(!v){alert('Tulis tujuan dulu bang, contoh: Ruteng ke Labuan Bajo');return;}bukaPopupUmum('🔍 Hasil Cari: '+v,'Ditemukan sopir untuk tujuan <b>'+v+'</b>.<br><br>Sopir: Paulus - Avanza - 2 Menit<br>Harga: Rp 150.000<br>Sisa Kursi: 8 Kosong<br><br><button onclick="tutupPopup(\'popupUmum\');bukaTravel()" style="padding:12px;width:100%;border:none;border-radius:8px;background:#1a8a3a;color:white;font-weight:bold;">Lihat Travel</button>');}
+function bukaTravel(){var b=document.getElementById('travelBox');b.style.display='block';b.scrollIntoView({behavior:'smooth'});}
+function tukarKota(){var d=document.getElementById('dari');var k=document.getElementById('ke');var tmp=d.value;d.value=k.value;k.value=tmp;updateRute();}
+function updateRute(){var dari=document.getElementById('dari').value;var ke=document.getElementById('ke').value;var hasil=document.getElementById('hasilRute');var list=document.getElementById('listRute');if(dari===""||ke===""){hasil.style.display='none';return;}dari=parseInt(dari);ke=parseInt(ke);if(dari===ke){hasil.style.display='block';list.innerHTML='⚠️ Kota berangkat dan tujuan tidak boleh sama.';return;}var rute=[];if(dari<ke){for(var i=dari;i<=ke;i++)rute.push(kotaList[i]);}else{for(var i=dari;i>=ke;i--)rute.push(kotaList[i]);}var html="";for(var j=0;j<rute.length;j++){if(j==0)html+="🟢 <b>"+rute[j]+"</b> (Berangkat)<br>";else if(j==rute.length-1)html+="🔴 <b>"+rute[j]+"</b> (Turun)<br>";else html+="➡️ "+rute[j]+"<br>";}hasil.style.display='block';list.innerHTML=html;}
+function updateTampilanKursi(){var sisa=totalKursi-kursiTerisi;if(sisa<0)sisa=0;document.getElementById('teksSisaPenumpang').innerText='Sisa Kursi: '+sisa+' Kursi Kosong';document.getElementById('teksSisaSopir').innerText=sisa+' Kosong';document.getElementById('totalKursiTxt').innerText=totalKursi;document.getElementById('terisiTxt').innerText=kursiTerisi;document.getElementById('kosongTxt').innerText=sisa;document.getElementById('hasilSopir').innerText='Sisa: '+sisa+' Kursi Kosong';}
+function bukaSopir(){var p=document.getElementById('panelSopir');p.style.display=(p.style.display==='none'||p.style.display==='')?'block':'none';}
+function updateKursi(){totalKursi=parseInt(document.getElementById('inputTotal').value);kursiTerisi=parseInt(document.getElementById('inputTerisi').value);updateTampilanKursi();alert('Sisa kursi berhasil di-update: '+(totalKursi-kursiTerisi)+' Kosong');}
+function cariTiket(){var dari=document.getElementById('dari').value;var ke=document.getElementById('ke').value;var tgl=document.getElementById('tanggal').value;var pnp=document.getElementById('penumpang').value;if(dari===""||ke===""){alert('Pilih kota berangkat dan tujuan dulu bang!');return;}if(tgl===""){alert('Pilih tanggal dulu bang!');return;}var sisa=totalKursi-kursiTerisi;bukaPopupUmum('🎫 Tiket Ditemukan',kotaList[dari]+' → '+kotaList[ke]+'<br>Tanggal: '+tgl+'<br>Penumpang: '+pnp+'<br>Sisa Kursi: '+sisa+' Kosong<br>Harga: Rp 150.000<br><br><button onclick="alert(\'Tiket dipesan! Sopir akan hubungi Anda.\');tutupPopup(\'popupUmum\');pindah(\'pesanan\')" style="padding:12px;width:100%;border:none;border-radius:8px;background:#1a8a3a;color:white;font-weight:bold;">Pesan Tiket Ini</button>');}
+function lihatRiwayat(judul,jenis){bukaPopupUmum('🧾 '+judul,'Jenis: '+jenis+'<br>Status: Selesai / Berjalan<br><br><button onclick="alert(\'Pesan ulang '+judul+'\');tutupPopup(\'popupUmum\')" style="padding:12px;width:100%;border:none;border-radius:8px;background:#1a8a3a;color:white;font-weight:bold;">Pesan Ulang</button>');}
+function hubungiSopir(nama){bukaPopupUmum('👨‍✈️ Sopir '+nama,'Sopir '+nama+' online, 2 menit dari Anda.<br><br><button onclick="alert(\'Menghubungi '+nama+' via WA...\')" style="padding:12px;width:100%;border:none;border-radius:8px;background:#25D366;color:white;font-weight:bold;">💬 Chat WhatsApp</button><button onclick="alert(\'Menelpon '+nama+'...\')" style="padding:12px;width:100%;border:none;border-radius:8px;background:#007bff;color:white;font-weight:bold;margin-top:8px;">📞 Telepon Sopir</button>');}
+function batalkanPesanan(){if(confirm('Yakin batalkan pesanan Ruteng → Labuan Bajo?')){alert('Pesanan dibatalkan.');}}
+function bukaDaftar(){document.getElementById('popupDaftar').classList.add('aktif');document.getElementById('judulDaftar').innerText='Daftar FloresGo';}
+function bukaDaftarOjek(){bukaDaftar();pilihTab('ojek');document.getElementById('judulDaftar').innerText='🏍️ Daftar Ojek FloresGo';}
+function pilihTab(t){tabAktif=t;document.getElementById('tabPenumpang').classList.toggle('on',t==='penumpang');document.getElementById('tabOjek').classList.toggle('on',t==='ojek');document.getElementById('tabSopir').classList.toggle('on',t==='sopir');document.getElementById('formOjek').style.display=t==='ojek'?'block':'none';document.getElementById('formSopir').style.display=t==='sopir'?'block':'none';if(t==='ojek')document.getElementById('judulDaftar').innerText='🏍️ Daftar Ojek FloresGo';else if(t==='sopir')document.getElementById('judulDaftar').innerText='Daftar Sopir Mobil FloresGo';else document.getElementById('judulDaftar').innerText='Daftar FloresGo';}
+function simpanDaftar(){var nama=document.getElementById('namaDaftar').value;var hp=document.getElementById('hpDaftar').value;var alamat=document.getElementById('alamatDaftar').value;if(!nama||!hp){alert('Isi Nama dan Nomor HP dulu bang!');return;}if(!document.getElementById('setujuPrivasi').checked){alert('Centang dulu: Saya setuju dengan Kebijakan Privasi');return;}if(tabAktif==='ojek'){var motor=document.getElementById('motorDaftar').value;var plat=document.getElementById('platMotor').value;var wil=document.getElementById('wilayahOjek').value;if(!motor||!plat){alert('Isi Jenis Motor dan Plat Nomor dulu bang!');return;}document.getElementById('namaProfil').innerText=nama;document.getElementById('descProfil').innerText=(wil||alamat||'Ruteng')+' • Sopir Ojek - '+motor;alert('Berhasil Daftar Ojek!\nNama: '+nama+'\nHP: '+hp+'\nMotor: '+motor+'\nPlat: '+plat+'\nWilayah: '+(wil||'-')+'\nSelamat jadi Sopir Ojek FloresGo!');}else{var ket=tabAktif==='sopir'?'Sopir Mobil':'Penumpang';document.getElementById('namaProfil').innerText=nama;document.getElementById('descProfil').innerText=(alamat||'Ruteng, Manggarai')+' • '+ket;alert('Berhasil Daftar!\nNama: '+nama+'\nHP: '+hp+'\nSebagai: '+ket);}tutupPopup('popupDaftar');pindah('profil');}
+updateTampilanKursi();
 </script>
 </body>
-      </html>
+                                                                                                                                                                                                    </html>
