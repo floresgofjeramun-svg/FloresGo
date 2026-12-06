@@ -1,23 +1,24 @@
 {
   "name": "FloresGo",
   "short_name": "FloresGo",
-  "description": "Jelajahi keindahan Flores, Labuan Bajo, dan Ruteng dengan FloresGo.",
+  "description": "Transportasi darat pertama Se-Flores yang berbasis online",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0ea5a4",
   "icons": [
     {
-      "src": "IMG-20261206-WA9850.jpg",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "IMG-20261206-WA9850.jpg",
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
