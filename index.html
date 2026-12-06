@@ -3,112 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FloresGo</title>
+<title>FloresGo - Transportasi Online Flores</title>
 <style>
-body{font-family:sans-serif;background:#f4f4f4;margin:0;padding:15px}
-h1{text-align:center;color:#007bff}
-p{text-align:center}
-.card{background:white;padding:15px;margin-bottom:15px;border-radius:10px}
-input,select{width:95%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
-button{background:#25D366;color:white;border:none;padding:12px;width:100%;border-radius:8px;font-weight:bold;font-size:15px}
-.driverBox{background:#f9f9f9;padding:10px;border-radius:8px;margin-bottom:8px}
-.layanan{display:flex;gap:8px;flex-wrap:wrap}
-.layanan span{background:#e3f2fd;padding:8px 12px;border-radius:20px;font-weight:bold;color:#007bff;font-size:13px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f6f6f6;padding-bottom:80px}
+.top{background:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.logo{font-size:26px;font-weight:900;line-height:1}
+.logo span{color:#ff7a00}
+.logo p{font-size:10px;color:#333;font-weight:400}
+.top-icons{display:flex;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:10px;background:#f0f7f2;display:flex;align-items:center;justify-content:center;font-size:18px;position:relative}
+.badge{position:absolute;top:-4px;right:-4px;background:#ff7a00;color:#fff;font-size:10px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero{background:#0a7a3d;color:#fff;margin:12px;border-radius:18px;padding:18px}
+.hero h2{font-size:21px;line-height:1.2}
+.hero p{font-size:12px;opacity:.9;margin:8px 0 14px}
+.search{background:#fff;border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center}
+.search input{border:0;outline:0;flex:1;font-size:13px}
+.search button{background:#ff7a00;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:700}
+.row{display:flex;gap:8px;margin:10px 12px 0}
+.pill{flex:1;background:#fff;border-radius:12px;padding:10px;text-align:center;font-size:11px;border:1px solid #eee}
+.pill b{display:block;font-size:12px;margin-top:4px}
+.pill.active{background:#0a7a3d;color:#fff}
+.section{padding:14px 12px 0}
+.section h3{font-size:15px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:14px;padding:12px 6px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.card .ic{font-size:26px;width:48px;height:48px;background:#e9f7ef;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 6px}
+.card b{font-size:12px}
+.card button{margin-top:8px;width:100%;border:0;padding:9px;border-radius:8px;color:#fff;font-weight:700;font-size:12px}
+.green{background:#0a9a4a}.orange{background:#ff7a00}
+.banner{background:#ff7a00;color:#fff;margin:14px 12px 0;border-radius:18px;padding:18px}
+.banner h2{font-size:20px;line-height:1.2}
+.banner p{font-size:12px;margin:8px 0 14px;line-height:1.4}
+.banner .whitebtn{background:#fff;color:#c65a00;border:0;width:100%;padding:12px;border-radius:10px;font-weight:800;font-size:12px}
+.mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mini a{flex:1;min-width:30%;background:#0a9a4a;color:#fff;text-decoration:none;font-size:11px;font-weight:700;padding:10px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.order{background:#fff;margin:14px 12px 0;border-radius:16px;padding:14px}
+.order h3{font-size:14px;margin-bottom:10px}
+.order input,.order select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;font-size:13px}
+.order button{width:100%;background:#0a9a4a;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:800}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}
+.nav div{text-align:center;font-size:11px;color:#888}
+.nav .on{color:#0a9a4a;font-weight:700}
 </style>
 </head>
 <body>
-
-<h1>FloresGo</h1>
-<p>Transportasi Flores</p>
-
-<div class="layanan" style="justify-content:center;margin-bottom:15px">
-<span>Ojek</span>
-<span>Rental Mobil</span>
-<span>Travel</span>
-<span>Antar Jemput</span>
+<div class="top">
+<div class="logo">Flores<span>Go</span><p>Transportasi Online Pertama Se-daratan Flores</p></div>
+<div class="top-icons"><div class="icon-btn">🔔<span class="badge">2</span></div><div class="icon-btn">👤</div></div>
 </div>
-
-<div class="card">
-<h2>Pesan</h2>
-<label>Pilih Layanan</label>
-<select id="layanan">
-<option>Ojek</option>
-<option>Rental Mobil</option>
-<option>Travel</option>
-<option>Antar Jemput</option>
-</select>
-<input id="dari" placeholder="Dari">
-<input id="ke" placeholder="Ke">
-<input id="nama" placeholder="Nama">
-<button onclick="deal()">KIRIM</button>
-<div id="hasilPesan" style="display:none;margin-top:10px;background:#e8f5e9;padding:10px;border-radius:8px">
-<p id="teksPesan"></p>
+<div class="hero">
+<h2>Butuh Ojek / Travel /<br>Rental di Flores?</h2>
+<p>Pesan cepat, harga jelas, sopir lokal terpercaya.</p>
+<div class="search"><span>🔍</span><input placeholder="Cari tujuan... contoh: Ruteng ke Labuan Bajo"><button>Cari</button></div>
+</div>
+<div class="row">
+<div class="pill">💳<b>Pembayaran</b>Cash & Transfer</div>
+<div class="pill active">📍<b>Lokasi</b>Ruteng, Manggarai</div>
+<div class="pill">⭐<b>Rating</b>4.9 - 2.300+ ulasan</div>
+</div>
+<div class="section"><h3>Layanan Kami</h3>
+<div class="grid">
+<div class="card"><div class="ic">🏍️</div><b>Ojek</b><button class="green" onclick="pilih('Ojek')">Pilih</button></div>
+<div class="card"><div class="ic">📦</div><b>Pickup</b><button class="orange" onclick="pilih('Pickup')">Pilih</button></div>
+<div class="card"><div class="ic">🚗</div><b>Travel</b><button class="green" onclick="pilih('Travel')">Pilih</button></div>
+<div class="card"><div class="ic">🚚</div><b>Dump Truck</b><button class="orange" onclick="pilih('Dump Truck')">Pilih</button></div>
+<div class="card"><div class="ic">🚌</div><b>Bemo</b><button class="green" onclick="pilih('Bemo')">Pilih</button></div>
+<div class="card"><div class="ic">🔑</div><b>Rental</b><button class="orange" onclick="pilih('Rental')">Pilih</button></div>
 </div>
 </div>
-
-<div class="card">
-<h2>Ojek</h2>
-<p>Ojek dalam kota & antar kota. Silahkan pesan di atas.</p>
-<div id="listOjek"></div>
-</div>
-
-<div class="card">
-<h2>Rental Mobil</h2>
-<p>Sewa mobil lepas kunci / + sopir. Silahkan pesan di atas.</p>
-<div id="listRental"></div>
-</div>
-
-<div class="card">
-<h2>Travel</h2>
-<p>Travel antar kota. Silahkan pesan di atas.</p>
-<div id="listTravel"></div>
-</div>
-
-<div class="card">
-<h2>Driver</h2>
-<div id="listDriver">
+<div class="banner">
+<h2>DAFTAR GRATIS, TANPA KOMISI</h2>
+<p>Daftar jadi sopir FloresGo gratis, 100% penghasilan untuk sopir, tanpa potong komisi.</p>
+<button class="whitebtn">DAFTAR GRATIS - TANPA KOMISI</button>
+<div class="mini">
+<a href="#">🚗 Daftar Sopir</a><a href="#">🏍️ Daftar Ojek</a><a href="#">📦 Daftar Rental</a>
+<a href="#">🔒 Privasi & Keamanan</a><a href="#" style="flex:1.5">💬 Live Chat Admin</a>
 </div>
 </div>
-
-<div class="card">
-<h2>Daftar Sopir</h2>
-<label>Pilih Jenis Sopir</label>
-<select id="jenisSopir">
-<option>Ojek</option>
-<option>Rental Mobil</option>
-<option>Travel</option>
-<option>Antar Jemput</option>
-</select>
-<input id="namaSopir" placeholder="Nama">
-<input id="mobilSopir" placeholder="Kendaraan">
-<input id="ruteSopir" placeholder="Rute">
-<input id="waSopir" placeholder="WA">
-<button onclick="daftarSopir()">DAFTAR</button>
-<p id="okSopir" style="display:none;color:green;font-weight:bold">Sukses</p>
+<div class="order" id="pesan">
+<h3>📝 Pesan Sekarang</h3>
+<select id="layanan"><option>Ojek</option><option>Pickup</option><option>Travel</option><option>Dump Truck</option><option>Bemo</option><option>Rental</option></select>
+<input id="dari" placeholder="Dari - contoh: Ruteng">
+<input id="ke" placeholder="Ke - contoh: Labuan Bajo">
+<input id="nama" placeholder="Nama Anda">
+<button onclick="kirim()">KIRIM PESANAN</button>
+<p id="hasil" style="font-size:12px;margin-top:10px;color:#0a7a3d;font-weight:700"></p>
 </div>
-
+<div class="nav"><div class="on">🏠<br>Beranda</div><div>📋<br>Pesanan</div><div>👤<br>Profil</div></div>
 <script>
-function deal(){
-var dari=document.getElementById('dari').value;
-var ke=document.getElementById('ke').value;
-var nama=document.getElementById('nama').value;
-var lay=document.getElementById('layanan').value;
-document.getElementById('hasilPesan').style.display='block';
-document.getElementById('teksPesan').innerHTML=lay+' - '+nama+' : '+dari+' - '+ke;
-}
-function daftarSopir(){
-var n=document.getElementById('namaSopir').value;
-var m=document.getElementById('mobilSopir').value;
-var r=document.getElementById('ruteSopir').value;
-var w=document.getElementById('waSopir').value;
-var j=document.getElementById('jenisSopir').value;
-var div=document.createElement('div');
-div.className='driverBox';
-div.innerHTML='<b>'+j+' - '+n+' - '+m+'</b><br>'+r+'<br>WA: '+w;
-document.getElementById('listDriver').appendChild(div);
-document.getElementById('okSopir').style.display='block';
-}
-</script>
-
-</body>
-</html>
+function pilih(n){document.getElementById('layanan').value=n;document.getElementById('pesan').scrollIntoView({behavior:'smooth'});}
+function kirim(){
+var l=document.getElementById('layanan').value;
+var d=document.getElementById('dari').value;
+var k=document.getElementById('ke').value;
+var n=document.getElementById('nama
